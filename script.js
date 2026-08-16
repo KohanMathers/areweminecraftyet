@@ -117,8 +117,7 @@ function buildCards() {
             ? `<div class="card-fork-note">&#9888; This is a fork of vanilla Minecraft. Forks are listed for completeness but are unlikely candidates for full compliance.</div>`
             : "";
         const complianceLabel = COMPLIANCE_LABELS[s.compliance] ?? "Unknown";
-        const complianceScore = s.complianceScore;
-        const complianceDisplay = complianceScore.toFixed(1).replace(/\.0$/, "");
+        const complianceDisplay = s.type === "reimplementation" ? s.complianceScore.toFixed(1).replace(/\.0$/, "") : "-";
 
         card.innerHTML = `
             <div class="card-top ${s.compliance === "full" ? "compliant" : ""}"></div>
@@ -134,7 +133,7 @@ function buildCards() {
                 <p class="card-desc">${s.description}</p>
                 <div class="compliance-meter-row">
                     <div class="compliance-meter" aria-hidden="true">
-                        <span class="compliance-fill compliance-${s.compliance}" style="width: ${complianceScore}%;"></span>
+                        <span class="compliance-fill compliance-${s.compliance}" style="width: ${s.type === "reimplementation" ? s.complianceScore : "-"}%;"></span>
                     </div>
                     <span class="compliance-percent">${complianceDisplay}%</span>
                 </div>
