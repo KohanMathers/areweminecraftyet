@@ -1,4 +1,5 @@
 const { section } = require("../../lib/define");
+const packets = require("../../lib/packets");
 const { pose } = require("../../lib/entity");
 const { protocolClient } = require("../../lib/raw");
 
@@ -254,9 +255,9 @@ module.exports = section("player", "movement", {
       const x = Number((pos.text.match(/-?\d+(?:\.\d+)?(?=d)/) || [])[0]);
       t.check("the boat moves where the rider steers it", x - start.x > 1.5, { start: start.x, now: x });
       const passengers = t.capture(bot, ["set_passengers"]);
-      bot._client.write("player_input", { inputs: { shift: true } });
+      packets.input(bot, { shift: true });
       await t.sleep(100);
-      bot._client.write("player_input", { inputs: {} });
+      packets.input(bot, {});
       t.check("sneaking dismounts", !!(await passengers.wait("set_passengers", d => d.entityId === boat.id && !d.passengers.includes(bot.entity.id), 2000)));
       passengers.stop();
     },

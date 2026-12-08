@@ -292,12 +292,14 @@ module.exports = section("commands", "admin", {
     name: "/version",
     description: "Reports the server's version id, name, data version and protocol.",
     weight: 0.1,
+    since: "1.21.6",
     async run(t) {
       await t.bot();
       const reply = await t.cmd("/version", { quiet: 400 });
-      t.check("names 26.3", reply.text.includes("26.3"), reply.text);
-      t.check("gives protocol 777", reply.text.includes("777"), reply.text);
-      t.check("gives data version 5023", reply.text.includes("5023"), reply.text);
+      const { minecraftVersion, version, dataVersion } = t.data.version;
+      t.check(`names ${minecraftVersion}`, reply.text.includes(minecraftVersion), reply.text);
+      t.check(`gives protocol ${version}`, reply.text.includes(String(version)), reply.text);
+      t.check(`gives data version ${dataVersion}`, reply.text.includes(String(dataVersion)), reply.text);
     },
   },
 
@@ -305,6 +307,7 @@ module.exports = section("commands", "admin", {
     name: "/transfer",
     description: "Sends players a Transfer packet to another host and port.",
     weight: 0.1,
+    since: "1.20.5",
     async run(t) {
       const bot = await t.bot("A", { arena: false });
       const seen = t.capture(bot, ["transfer"]);
@@ -334,6 +337,7 @@ module.exports = section("commands", "admin", {
     name: "/fetchprofile",
     description: "Looks up a player profile (by name, id, or an online player) and shows it as a copyable component.",
     weight: 0.1,
+    since: "1.21.9",
     compliance: "optional",
     async run(t) {
       const bot = await t.bot();

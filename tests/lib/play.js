@@ -1,7 +1,13 @@
 const { plainText } = require("./chat");
-const { until, vec } = require("./harness");
+const { until, vec, local } = require("./harness");
+const versions = require("./version");
 
-const ACTION = { start: 0, changeDirection: 1, abort: 2, finish: 3, dropAll: 4, drop: 5, releaseUse: 6, swapHands: 7 };
+// Player action ids. 26.3 inserted CHANGE_DESTROY_DIRECTION at 1 and moved the rest up by one.
+const ACTION_NAMES = ["start", "abort", "finish", "dropAll", "drop", "releaseUse", "swapHands"];
+const ACTION = Object.defineProperties({}, Object.fromEntries([
+  ["changeDirection", () => (versions.atLeast("26.3") ? 1 : undefined)],
+  ...ACTION_NAMES.map((name, i) => [name, () => (i > 0 && versions.atLeast("26.3") ? i + 1 : i)]),
+].map(([name, get]) => [name, { get, enumerable: true }])));
 const FACE = { down: 0, up: 1, north: 2, south: 3, west: 4, east: 5 };
 
 let sequence = 1000;
@@ -39,7 +45,25 @@ async function count(t, bot, item) {
   return match ? Number(match[1]) : 0;
 }
 
+// The client inventory slot behind a slot name, for servers before /execute if items (1.20.5).
+function clientSlot(bot, slot) {
+  const armour = { "armor.head": 5, "armor.chest": 6, "armor.legs": 7, "armor.feet": 8 };
+  if (slot === "weapon.mainhand" || slot === "weapon") return bot.inventory.slots[bot.quickBarSlot + 36];
+  if (slot === "weapon.offhand") return bot.inventory.slots[45];
+  if (armour[slot] !== undefined) return bot.inventory.slots[armour[slot]];
+  const n = /^(?:container|hotbar|inventory)\.(\d+)$/.exec(slot);
+  if (!n) return undefined;
+  const i = Number(n[1]) + (slot.startsWith("inventory.") ? 9 : 0);
+  return bot.inventory.slots[i < 9 ? 36 + i : i];
+}
+
 async function inSlot(t, bot, slot, item) {
+  if (t.before("1.20.5")) {
+    const stack = clientSlot(bot, slot);
+    if (stack === undefined) t.untestable(`no client-side view of slot ${slot} before 1.20.5`);
+    const name = local(String(item).replace(/^minecraft:/, "").replace(/[[{].*$/, ""));
+    return name === "*" ? !!stack : stack?.name === name;
+  }
   const reply = await t.cmd(`/execute if items entity @s ${slot} ${item}`, { bot });
   return reply.has("commands.execute.conditional.pass");
 }
@@ -54,7 +78,8 @@ function rawClick(bot, slot, button, mode, windowId = bot.currentWindow?.id ?? 0
     mouseButton: button,
     mode,
     changedSlots: [],
-    cursorItem: undefined,
+    // An empty cursor: a hashed stack from 1.21.5, a plain (empty) slot before.
+    cursorItem: versions.before("1.21.5") ? { present: false, itemCount: 0 } : undefined,
   });
 }
 

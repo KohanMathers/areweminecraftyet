@@ -1,8 +1,6 @@
 const { section } = require("../../lib/define");
 const { countEntities, coords } = require("../../lib/world");
 const { lastNumber, hp } = require("../../lib/combat");
-const { VERSION } = require("../../lib/harness");
-const data = require("minecraft-data")(VERSION);
 
 const item = (t, pos, id, count = 1, extra = "") =>
   t.cmd(`/summon minecraft:item ${pos.x + 0.5} ${pos.y + 0.1} ${pos.z + 0.5} {Item:{id:"${id}",count:${count}}${extra ? "," + extra : ""}}`);
@@ -155,7 +153,7 @@ module.exports = section("entities", "items", {
       const bot = await t.bot("A");
       const events = t.capture(bot, ["entity_status", "spawn_entity"]);
       await t.cmd(`/summon minecraft:firework_rocket ${t.at(3, 0, 0).x + 0.5} ${t.center.y + 0.1} ${t.center.z + 0.5} {LifeTime:15,FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"ball",colors:[I;16711680]}]}}}}`);
-      const spawned = await t.until(() => events.first("spawn_entity", d => d.type === data.entitiesByName.firework_rocket.id), { timeout: 2000 });
+      const spawned = await t.until(() => events.first("spawn_entity", d => d.type === t.data.entitiesByName.firework_rocket.id), { timeout: 2000 });
       t.check("the rocket spawns", !!spawned);
       t.check("and explodes (entity event 17)", await t.until(() => events.first("entity_status", d => d.entityId === spawned?.entityId && d.entityStatus === 17), { timeout: 3000 }));
       events.stop();

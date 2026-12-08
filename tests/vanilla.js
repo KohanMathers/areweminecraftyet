@@ -6,7 +6,8 @@ const net = require("net");
 const path = require("path");
 
 const { runSuite, coverage, selectFeatures, shardFeatures, shardEstimate, saveDurations } = require("./lib/runner");
-const { VERSION, SetupError } = require("./lib/harness");
+const { SetupError } = require("./lib/harness");
+const versions = require("./lib/version");
 const { parseArgs, suiteOptions, reporter, summarise, saveResults } = require("./lib/cli");
 
 const CACHE = path.join(__dirname, ".cache");
@@ -51,14 +52,14 @@ async function fetchJson(url) {
   return res.json();
 }
 
-async function serverJar(flags) {
+async function serverJar(flags, version) {
   if (flags.jar) return path.resolve(String(flags.jar));
-  const file = path.join(CACHE, VERSION, "server.jar");
+  const file = path.join(CACHE, version, "server.jar");
   if (fs.existsSync(file)) return file;
-  console.log(`Downloading the vanilla ${VERSION} server`);
+  console.log(`Downloading the vanilla ${version} server`);
   const manifest = await fetchJson(MANIFEST);
-  const entry = manifest.versions.find(v => v.id === VERSION);
-  if (!entry) throw new SetupError(`Mojang's manifest has no version ${VERSION}`);
+  const entry = manifest.versions.find(v => v.id === version);
+  if (!entry) throw new SetupError(`Mojang's manifest has no version ${version}`);
   const download = (await fetchJson(entry.url)).downloads.server;
   const bytes = Buffer.from(await (await fetch(download.url)).arrayBuffer());
   const sha1 = crypto.createHash("sha1").update(bytes).digest("hex");
@@ -80,9 +81,10 @@ function portFree(port) {
 }
 
 class VanillaServer {
-  constructor(name, jar, props, { fresh = true, memory = "3G" } = {}) {
+  constructor(name, jar, props, { fresh = true, memory = "3G", java = "java" } = {}) {
     this.dir = path.join(CACHE, name);
     this.memory = memory;
+    this.java = java;
     this.jar = jar;
     this.props = props;
     this.fresh = fresh;
@@ -100,7 +102,7 @@ class VanillaServer {
   start() {
     return new Promise((resolve, reject) => {
       this.log = "";
-      const proc = spawn("java", [`-Xmx${this.memory}`, "-jar", this.jar, "nogui"], { cwd: this.dir, stdio: ["pipe", "pipe", "pipe"] });
+      const proc = spawn(this.java, [`-Xmx${this.memory}`, "-jar", this.jar, "nogui"], { cwd: this.dir, stdio: ["pipe", "pipe", "pipe"] });
       this.process = proc;
       const onData = chunk => {
         this.log += chunk;
@@ -137,11 +139,12 @@ class VanillaServer {
   }
 }
 
-async function runShards(flags, count) {
+async function runShards(flags, count, version) {
   const { features } = coverage();
-  const selected = selectFeatures(features, suiteOptions({ ...flags, shard: undefined }));
+  const selected = selectFeatures(features, { ...suiteOptions({ ...flags, shard: undefined }), version });
   const estimate = shardEstimate(selected, count).map(s => `${Math.round(s / 60)}m`);
-  console.log(`Splitting ${selected.length} tests over ${count} vanilla servers (estimated ${estimate.join(", ")})\n`);
+  await serverJar(flags, version);
+  console.log(`Splitting ${selected.length} tests over ${count} vanilla ${version} servers (estimated ${estimate.join(", ")})\n`);
   const passOn = process.argv.slice(2).filter(a => !/^--(shards|shard)=/.test(a));
   const children = Array.from({ length: count }, (_, i) => new Promise(resolve => {
     const child = spawn(process.execPath, [__filename, ...passOn, `--shard=${i + 1}/${count}`, "--child"], { stdio: ["ignore", "pipe", "pipe"] });
@@ -159,16 +162,20 @@ async function runShards(flags, count) {
   const codes = await Promise.all(children);
   const results = [];
   for (let i = 1; i <= count; i++) {
-    const file = path.join(__dirname, "results", `vanilla.shard-${i}-of-${count}.json`);
+    const file = path.join(__dirname, "results", `${resultName(version)}.shard-${i}-of-${count}.json`);
     if (fs.existsSync(file)) results.push(...JSON.parse(fs.readFileSync(file, "utf8")).results);
   }
-  return finish(results, codes.some(c => c === 2) ? "a shard failed to run (see its output above)" : null);
+  return finish(results, codes.some(c => c === 2) ? "a shard failed to run (see its output above)" : null, version);
 }
 
-function finish(results, problem) {
+function resultName(version) {
+  return version === versions.REFERENCE ? "vanilla" : `vanilla-${version}`;
+}
+
+function finish(results, problem, version) {
   const tally = summarise(results);
-  console.log(`Details: ${path.relative(process.cwd(), saveResults("vanilla", results))}`);
-  saveDurations(results);
+  console.log(`Details: ${path.relative(process.cwd(), saveResults(resultName(version), results))}`);
+  if (version === versions.REFERENCE) saveDurations(results);
   const broken = results.filter(r => r.status !== "complete" && r.status !== "untested");
   if (problem) {
     console.log(`\n${problem}`);
@@ -181,16 +188,22 @@ function finish(results, problem) {
   if (tally.untested) return 1;
   const flaky = results.filter(r => r.retried);
   if (flaky.length) console.log(`\nPassed only on a retry (worth making sturdier): ${flaky.map(r => r.id).join(", ")}`);
-  console.log("\nEvery test passes on vanilla.");
+  console.log(`\nEvery test passes on vanilla ${version}.`);
   return 0;
 }
 
 (async () => {
   const { flags } = parseArgs(process.argv.slice(2));
+  const version = flags.version ? String(flags.version) : versions.REFERENCE;
+  if (!versions.isVersion(version)) throw new SetupError(`--version must be a release such as 1.21.8 (got ${version})`);
+  if (flags.download) {
+    console.log(await serverJar(flags, version));
+    process.exit(0);
+  }
   const shards = flags.shards ? Number(flags.shards) : 1;
-  if (shards > 1) process.exit(await runShards(flags, shards));
+  if (shards > 1) process.exit(await runShards(flags, shards, version));
 
-  const options = suiteOptions(flags);
+  const options = { ...suiteOptions(flags), version };
   const { features, tests, problems } = coverage();
   if (problems.length) throw new SetupError(`the test suite does not match features.json:\n  ${problems.join("\n  ")}`);
   let selected = selectFeatures(features, options);
@@ -201,23 +214,24 @@ function finish(results, problem) {
   const ports = Object.fromEntries(Object.entries(REFERENCE).filter(([k]) => /Port$|^port$/.test(k)).map(([k, v]) => [k, v + offset]));
   const suffix = options.shard ? `-shard-${options.shard.index}` : "";
   const memory = String(flags.memory || (options.shard ? "2G" : "3G"));
+  const java = String(flags.java || "java");
 
   for (const port of [ports.port, ports.rconPort]) {
     if (!(await portFree(port))) throw new SetupError(`port ${port} is in use; stop whatever is on it first`);
   }
 
-  const jar = await serverJar(flags);
-  const main = new VanillaServer(`vanilla${suffix}`, jar, properties({
+  const jar = await serverJar(flags, version);
+  const main = new VanillaServer(`${resultName(version)}${suffix}`, jar, properties({
     "server-port": ports.port, "rcon.port": ports.rconPort, "query.port": ports.queryPort,
-  }), { fresh: !flags["keep-world"], memory });
+  }), { fresh: !flags["keep-world"], memory, java });
   const online = needsOnline
-    ? new VanillaServer(`vanilla-online${suffix}`, jar, properties({
+    ? new VanillaServer(`${resultName(version)}-online${suffix}`, jar, properties({
       "online-mode": "true", "server-port": ports.onlinePort, "enable-rcon": "false", "enable-query": "false",
       "level-type": "minecraft\\:flat", "white-list": "false",
-    }), { memory: "1G" })
+    }), { memory: "1G", java })
     : null;
 
-  console.log(`Starting vanilla ${VERSION} (seed ${REFERENCE.seed}) on port ${ports.port}${options.shard ? ` for shard ${options.shard.index} of ${options.shard.count} (${selected.length} tests)` : ""}`);
+  console.log(`Starting vanilla ${version} (seed ${REFERENCE.seed}) on port ${ports.port}${options.shard ? ` for shard ${options.shard.index} of ${options.shard.count} (${selected.length} tests)` : ""}`);
   main.prepare();
   await main.start();
   if (online) {
@@ -237,9 +251,9 @@ function finish(results, problem) {
     }, { onResult: reporter() });
     if (flags.child) {
       summarise(results);
-      saveResults(`vanilla.shard-${options.shard.index}-of-${options.shard.count}`, results);
+      saveResults(`${resultName(version)}.shard-${options.shard.index}-of-${options.shard.count}`, results);
     } else {
-      exitCode = finish(results, null);
+      exitCode = finish(results, null, version);
     }
   } finally {
     if (!flags["keep-running"]) {

@@ -1,4 +1,5 @@
 const { section } = require("../../lib/define");
+const packets = require("../../lib/packets");
 const { ACTION, FACE, action, placeRaw, within, count, itemCount } = require("../../lib/play");
 const { health } = require("../../lib/entity");
 
@@ -197,11 +198,11 @@ module.exports = section("player", "interaction", {
       const bot = await survivor(t);
       const far = await t.summon("minecraft:cow", t.at(8, 0, 0), "{NoAI:1b}");
       const near = await t.summon("minecraft:cow", t.at(0, 0, 2), "{NoAI:1b}");
-      bot._client.write("attack", { entityId: far.id });
+      packets.attack(bot, far.id);
       await t.sleep(600);
       t.equal("a cow 8 blocks away is not hurt", health(far), 10);
       await bot.lookAt(near.position.offset(0, 1.5, 0), true);
-      bot._client.write("attack", { entityId: near.id });
+      packets.attack(bot, near.id);
       t.check("a cow 2 blocks away is", await t.until(() => health(near) < 10, { timeout: 2000 }), health(near));
     },
   },

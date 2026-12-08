@@ -137,6 +137,12 @@ data.servers.forEach((s, i) => {
     errors.push(`${id}: "status" must be one of [${VALID_STATUSES.join(", ")}], got "${s.status}".`);
   }
 
+  // The site compares mcVersion with each feature's "since", so it must read as a release ("1.21.8",
+  // "26.2") or a line ("1.21.x", "26.x").
+  if (typeof s.mcVersion === "string" && !/^\d+\.(\d+|x)(\.(\d+|x))?$/.test(s.mcVersion)) {
+    errors.push(`${id}: "mcVersion" must look like 1.21.8, 26.2, 1.21.x or 26.x, got "${s.mcVersion}".`);
+  }
+
   if (s.forkNote !== false && s.forkNote !== true) {
     errors.push(`${id}: "forkNote" must be a boolean.`);
   }

@@ -52,6 +52,32 @@ function parseFeaturesYAML(text) {
     return features;
 }
 
+// Compares release names ("1.21.8", "26.3"). An "x" ("1.21.x", as servers.json may write it) is the
+// newest release in that line.
+function compareVersions(a, b) {
+    const x = String(a).split(".").map(n => (n === "x" ? Infinity : Number(n)));
+    const y = String(b).split(".").map(n => (n === "x" ? Infinity : Number(n)));
+    for (let i = 0; i < Math.max(x.length, y.length); i++) {
+        const d = (x[i] ?? 0) - (y[i] ?? 0);
+        if (d) return d < 0 ? -1 : 1;
+    }
+    return 0;
+}
+
+// A feature added after the server's Minecraft version is not held against it.
+function inVersion(id, mcVersion) {
+    const since = FEATURES_BY_ID[id]?.since;
+    return !since || compareVersions(mcVersion, since) >= 0;
+}
+
+function splitByVersion(features, mcVersion) {
+    const out = { complete: [], inDev: [], incomplete: [], unavailable: [] };
+    for (const bucket of ["complete", "inDev", "incomplete"]) {
+        for (const id of features[bucket]) out[inVersion(id, mcVersion) ? bucket : "unavailable"].push(id);
+    }
+    return out;
+}
+
 function scoreToTier(score) {
     if (score >= 100) return "full";
     if (score >= 90) return "mostly";
@@ -88,7 +114,7 @@ async function loadServerCompliance(server) {
         const res = await fetch(`servers/${server.id}.yaml`);
         if (!res.ok) return;
 
-        const features = parseFeaturesYAML(await res.text());
+        const features = splitByVersion(parseFeaturesYAML(await res.text()), server.mcVersion);
         const result = computeCompliance(features);
         if (!result) return;
 
@@ -289,7 +315,7 @@ function groupFeaturesByCategory(ids) {
         .map(cat => ({ category: cat, features: groups[cat] }));
 }
 
-function renderFeatureBucket(bucketKey, ids, defaultOpen) {
+function renderFeatureBucket(bucketKey, ids, defaultOpen, label = FEATURE_BUCKET_LABELS[bucketKey]) {
     if (!ids.length) return "";
 
     const groups = groupFeaturesByCategory(ids);
@@ -299,7 +325,7 @@ function renderFeatureBucket(bucketKey, ids, defaultOpen) {
             <ul class="modal-feature-list">
                 ${features.map(f => `
                     <li class="modal-feature modal-feature-${bucketKey}">
-                        <span class="modal-feature-name">${f.name}</span>
+                        <span class="modal-feature-name">${f.name}${bucketKey === "unavailable" && f.since ? ` <span class="modal-feature-since">added in ${f.since}</span>` : ""}</span>
                         <span class="modal-feature-desc">${f.description}</span>
                     </li>
                 `).join("")}
@@ -309,7 +335,7 @@ function renderFeatureBucket(bucketKey, ids, defaultOpen) {
 
     return `
         <details class="modal-bucket modal-bucket-${bucketKey}" ${defaultOpen ? "open" : ""}>
-            <summary>${FEATURE_BUCKET_LABELS[bucketKey]} <span class="modal-bucket-count">${ids.length}</span></summary>
+            <summary>${label} <span class="modal-bucket-count">${ids.length}</span></summary>
             ${categoriesHTML}
         </details>
     `;
@@ -341,7 +367,7 @@ function renderModalBody(server) {
         return `${header}<p class="modal-empty">${message}</p>`;
     }
 
-    const { complete, inDev, incomplete } = server.features;
+    const { complete, inDev, incomplete, unavailable } = server.features;
 
     return `
         ${header}
@@ -356,6 +382,7 @@ function renderModalBody(server) {
         ${renderFeatureBucket("incomplete", incomplete, true)}
         ${renderFeatureBucket("inDev", inDev, true)}
         ${renderFeatureBucket("complete", complete, false)}
+        ${renderFeatureBucket("unavailable", unavailable, false, `Not in MC ${server.mcVersion}`)}
     `;
 }
 

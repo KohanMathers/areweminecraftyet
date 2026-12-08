@@ -239,7 +239,7 @@ module.exports = section("commands", "world", {
 
   "cmd-gamerule": {
     name: "/gamerule",
-    description: "Queries and sets game rules by their 26.x names (with the minecraft: prefix too), rejecting values of the wrong type.",
+    description: "Queries and sets game rules by name (with the minecraft: prefix too), rejecting values of the wrong type.",
     weight: 0.2,
     async run(t) {
       await t.bot();
@@ -251,8 +251,10 @@ module.exports = section("commands", "world", {
       t.check("namespaced name reads it back", /30/.test(back.text), back.text);
       const wrong = await t.cmd("/gamerule keep_inventory banana");
       t.check("wrong type is an error", wrong.error, wrong.keys);
-      const old = await t.cmd("/gamerule keepInventory");
-      t.check("pre-26 camelCase names are gone", old.error, old.keys);
+      if (t.atLeast("1.21.11")) {
+        const old = await t.cmd("/gamerule keepInventory");
+        t.check("pre-1.21.11 camelCase names are gone", old.error, old.keys);
+      }
       await t.cmd("/gamerule max_entity_cramming 24");
     },
   },
@@ -290,6 +292,7 @@ module.exports = section("commands", "world", {
     name: "/tick",
     description: "Queries, freezes, steps, sprints and changes the tick rate, sending Ticking State and Step Tick.",
     weight: 0.3,
+    since: "1.20.3",
     async run(t) {
       const bot = await t.bot();
       const seen = t.capture(bot, ["set_ticking_state", "step_tick"]);
@@ -322,6 +325,7 @@ module.exports = section("commands", "world", {
     name: "/random",
     description: "Rolls and gives random values in a range, with named sequences that /random reset makes repeatable.",
     weight: 0.1,
+    since: "1.20.2",
     async run(t) {
       await t.bot();
       const roll = await t.cmd("/random value 1..6");
@@ -343,6 +347,7 @@ module.exports = section("commands", "world", {
     name: "/compute",
     description: "The 26.x /compute command evaluates the data-driven context providers (fuel times, compost chances, brewing uses) in the default, block or entity context.",
     weight: 0.1,
+    since: "26.3",
     async run(t) {
       await t.bot();
       const value = reply => {
@@ -366,6 +371,7 @@ module.exports = section("commands", "world", {
     name: "/stopwatch",
     description: "Creates, queries, restarts and removes named stopwatches that measure real time.",
     weight: 0.1,
+    since: "1.21.11",
     async run(t) {
       await t.bot();
       const create = await t.cmd("/stopwatch create parity:watch");
@@ -431,6 +437,7 @@ module.exports = section("commands", "world", {
     name: "/test",
     description: "Runs registered game tests (minecraft:always_pass) and reports the batch results.",
     weight: 0.1,
+    since: "1.21.5",
     compliance: "optional",
     async run(t) {
       await t.bot();

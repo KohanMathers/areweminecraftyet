@@ -5,6 +5,7 @@ const path = require("path");
 
 const { runSuite, catalogue, parseYaml, toYaml, mergeResults, ROOT } = require("./lib/runner");
 const { SetupError } = require("./lib/harness");
+const { resolve: resolveVersion } = require("./lib/version");
 const { parseArgs, suiteOptions, reporter, summarise, saveResults } = require("./lib/cli");
 
 const { flags } = parseArgs(process.argv.slice(2));
@@ -19,6 +20,7 @@ const options = {
   host: flags.host || "localhost",
   port: Number(flags.port),
   prefix: flags.prefix || "Parity",
+  version: flags.version ? String(flags.version) : null,
   rcon: flags["rcon-port"] ? { port: Number(flags["rcon-port"]), password: String(flags["rcon-password"] || "") } : null,
   queryPort: flags["query-port"] ? Number(flags["query-port"]) : null,
   onlinePort: flags["online-port"] ? Number(flags["online-port"]) : null,
@@ -29,7 +31,14 @@ const options = {
   const server = flags.server ? String(flags.server) : null;
   const shard = options.shard ? `shard ${options.shard.index} of ${options.shard.count}` : "";
   console.log(`Testing ${options.host}:${options.port}${server ? ` as "${server}"` : ""}${shard ? `, ${shard}` : ""}\n`);
-  const { features, results } = await runSuite(options, { onResult: reporter() });
+  const onStart = ({ version, unavailable }) => {
+    console.log(`The server runs Minecraft ${version}` + (unavailable ? `; skipping ${unavailable} feature(s) added after it\n` : "\n"));
+    const listed = server && require(path.join(ROOT, "servers.json")).servers.find(s => s.id === server);
+    if (listed && resolveVersion(listed.mcVersion) !== version) {
+      console.log(`Note: servers.json lists ${server} as MC ${listed.mcVersion}; the site scores it against that version.\n`);
+    }
+  };
+  const { features, results } = await runSuite({ ...options, onStart }, { onResult: reporter() });
   summarise(results);
   const name = (server || "last") + (options.shard ? `.shard-${options.shard.index}-of-${options.shard.count}` : "");
   console.log(`Details: ${path.relative(process.cwd(), saveResults(name, results))}`);

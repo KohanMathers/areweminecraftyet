@@ -98,8 +98,18 @@ function buildMinecraftData(dataRepo) {
   stripInstallScripts(out);
 }
 
+// Upstream lists 26.1 and 26.3 but not 26.2, though minecraft-data has its protocol and 26.2 needs none
+// of the 26.3-only protocol features. List it so mineflayer and minecraft-protocol accept it.
+function addVersion(file, list, version, after) {
+  const text = fs.readFileSync(file, "utf8");
+  const listed = new RegExp(`${list}\\s*[:=]\\s*\\[[^\\]]*`).exec(text)?.[0];
+  if (!listed || !listed.includes(`'${after}'`)) throw new Error(`${path.relative(ROOT, file)}: cannot find ${list} to add ${version}`);
+  if (listed.includes(`'${version}'`)) return;
+  fs.writeFileSync(file, text.replace(listed, listed.replace(`'${after}'`, `'${after}', '${version}'`)));
+}
+
 function main() {
-  console.log("Building the 26.3 client stack in tests/vendor/");
+  console.log("Building the client stack (up to 26.3) in tests/vendor/");
   fs.rmSync(VENDOR, { recursive: true, force: true });
   const src = {};
   for (const [repo, layers] of Object.entries(STACK)) src[repo] = checkout(repo, layers);
@@ -110,14 +120,18 @@ function main() {
   place("prismarine-chunk", src["prismarine-chunk"]);
   place("prismarine-physics", src["prismarine-physics"]);
   fs.rmSync(path.join(VENDOR, "src"), { recursive: true, force: true });
+  addVersion(path.join(VENDOR, "minecraft-protocol", "src", "version.js"), "supportedVersions", "26.2", "26.1");
+  addVersion(path.join(VENDOR, "mineflayer", "lib", "version.js"), "testedVersions", "26.2", "26.1");
 
   console.log("Installing");
   fs.rmSync(path.join(ROOT, "node_modules"), { recursive: true, force: true });
   execFileSync("npm", ["install", "--no-audit", "--no-fund", "--install-links"], { cwd: ROOT, stdio: "inherit" });
 
   const versions = require(path.join(ROOT, "node_modules", "minecraft-protocol")).supportedVersions;
-  if (!versions.includes("26.3")) throw new Error("the installed minecraft-protocol does not list 26.3");
-  console.log("Ready: mineflayer speaks 26.3");
+  const { TARGETS } = require("./lib/version");
+  const missing = TARGETS.filter(v => !versions.includes(v));
+  if (missing.length) throw new Error(`the installed minecraft-protocol does not list ${missing.join(", ")}`);
+  console.log(`Ready: mineflayer speaks ${TARGETS.join(", ")}`);
 }
 
 try {

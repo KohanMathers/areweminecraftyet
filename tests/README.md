@@ -1,8 +1,8 @@
 # Parity tests
 
-Automated tests for every feature on the site. Each feature in `features.json` has one test in `tests/features/<category>/`. The test drives real Minecraft 26.3 clients (mineflayer bots and raw protocol clients) against a running server and checks that the server behaves as vanilla does.
+Automated tests for every feature on the site. Each feature in `features.json` has one test in `tests/features/<category>/`. The test drives real Minecraft clients (mineflayer bots and raw protocol clients) against a running server and checks that the server behaves as vanilla does.
 
-The feature list comes from the decompiled 26.3 server jar and its bundled data.
+The feature list comes from the decompiled 26.3 server jar and its bundled data. The tests also run against servers on older versions; see [Minecraft versions](#minecraft-versions).
 
 ## Setup
 
@@ -13,26 +13,26 @@ cd tests
 npm run setup
 ```
 
-Upstream mineflayer and node-minecraft-protocol stop at 26.1. `setup.js` fetches the open 26.3 pull requests at pinned commits and merges them.
+Upstream mineflayer and node-minecraft-protocol stop at 26.1. `setup.js` fetches the open 26.3 pull requests at pinned commits and merges them. It also adds 26.2 to their version lists: minecraft-data already has its protocol.
 
 ## Running against a server
 
 Start the server with the reference settings:
 
-| setting                                            | value                                                                             |
-| -------------------------------------------------- | --------------------------------------------------------------------------------- |
-| version                                            | 26.3 (protocol 777), offline mode (`online-mode=false`)                           |
-| `level-seed`                                       | `8675309`, on a fresh world (world generation answers are recorded for this seed) |
-| `difficulty` / `gamemode`                          | `normal` / `survival`                                                             |
-| `view-distance` / `simulation-distance`            | `8` / `8`                                                                         |
-| `max-players` / `motd`                             | `20` / `Parity reference server`                                                  |
-| `spawn-protection`                                 | `0`                                                                               |
-| `white-list` / `allow-flight`                      | `false` / `false`                                                                 |
-| `pvp` / `hardcore` / `force-gamemode`              | `true` / `false` / `false`                                                        |
-| `player-idle-timeout` / `pause-when-empty-seconds` | `0` / `60`                                                                        |
-| `max-world-size`                                   | `29999984`                                                                        |
-| RCON                                               | on (lets the harness op the test accounts and set game rules)                     |
-| query                                              | on, if the server supports it                                                     |
+| setting                                            | value                                                                                |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| version                                            | any of 1.20.1, 1.21.8, 1.21.11, 26.1, 26.2, 26.3; offline mode (`online-mode=false`) |
+| `level-seed`                                       | `8675309`, on a fresh world (world generation answers are recorded for this seed)    |
+| `difficulty` / `gamemode`                          | `normal` / `survival`                                                                |
+| `view-distance` / `simulation-distance`            | `8` / `8`                                                                            |
+| `max-players` / `motd`                             | `20` / `Parity reference server`                                                     |
+| `spawn-protection`                                 | `0`                                                                                  |
+| `white-list` / `allow-flight`                      | `false` / `false`                                                                    |
+| `pvp` / `hardcore` / `force-gamemode`              | `true` / `false` / `false`                                                           |
+| `player-idle-timeout` / `pause-when-empty-seconds` | `0` / `60`                                                                           |
+| `max-world-size`                                   | `29999984`                                                                           |
+| RCON                                               | on (lets the harness op the test accounts and set game rules)                        |
+| query                                              | on, if the server supports it                                                        |
 
 Then run:
 
@@ -93,22 +93,36 @@ A test that falls short is run once more at the end of the run, and the better r
 
 Tests build their own arena high above the terrain (a stone floor with glass walls at y 200, far from spawn). Before the run, the harness turns off the daylight and weather cycles and natural spawning. Tests that need them turn them back on and restore them.
 
+## Minecraft versions
+
+The harness reads the server's protocol number from its status ping and plays that version: 1.20.1, 1.21.8, 1.21.11, 26.1, 26.2 and 26.3 are the tested ones (`lib/version.js`, `TARGETS`). `--version=<v>` insists on one.
+
 ## Checking the tests against vanilla
 
 ```sh
 node vanilla.js                       # downloads the 26.3 server jar, runs everything on a fresh world
 node vanilla.js --category=blocks --keep-running
 node vanilla.js --shards=4                # four vanilla servers at once (ports 25611, 25711, ...)
+node vanilla.js --version=1.21.8 --shards=4   # the same against another version
+node vanilla.js --version=1.20.1 --download   # only fetch that jar
 ```
 
-`vanilla.js` fails unless every check passes. Run it after changing or adding a test. `--keep-running` leaves the server up on port 25611 (RCON 25612, password `parity`). You can then iterate on a single test with `node run.js --port=25611 --rcon-port=25612 --rcon-password=parity --only=...`.
+`vanilla.js` fails unless every check passes. Run it after changing or adding a test, against the reference version and against each other version the change could affect. `--java=<path>` picks the JVM (26.x needs Java 25; 1.20.1 needs at least 17). Only reference runs update `fixtures/durations.json`. `--keep-running` leaves the server up on port 25611 (RCON 25612, password `parity`). You can then iterate on a single test with `node run.js --port=25611 --rcon-port=25612 --rcon-password=parity --only=...`.
 
 ## Recorded vanilla answers
 
-Some expected values are recorded from vanilla rather than written by hand:
+Some expected values are recorded from vanilla rather than written by hand, one folder per version:
 
-- `fixtures/worldgen.json`: the world generation probes (terrain heights, biomes, ores, structures) for seed 8675309. Re-record it with `tools/capture-worldgen.js` on a fresh world.
-- `fixtures/mobs.json`: every mob's starting health and base attributes. Re-record it with `tools/capture-mobs.js`.
+- `fixtures/<version>/worldgen.json`: the world generation probes (terrain heights, biomes, ores, structures) for seed 8675309. Record it with `tools/capture-worldgen.js` on a fresh world.
+- `fixtures/<version>/mobs.json`: every mob's starting health and base attributes. Record it with `tools/capture-mobs.js`.
+
+Both tools ask the server which version it runs and write to that version's folder. The 26.3 recordings also decide which mob and structure features exist. To record another version:
+
+```sh
+node vanilla.js --version=1.21.8 --keep-running --only=status-ping   # leaves a fresh 1.21.8 world up
+node tools/capture-worldgen.js --port=25611 --rcon-port=25612
+node tools/capture-mobs.js --port=25611 --rcon-port=25612
+```
 
 ## Writing a test
 
@@ -122,6 +136,7 @@ module.exports = section("world", "fluids", {
     name: "Water flow",
     description: "What vanilla does, in a sentence or two; this is shown on the site.",
     weight: 0.4,             // 0.1 (trivial) .. 1.0 (a whole system)
+    since: "1.21",           // optional: the release that added it, if newer than 1.20.1
     async run(t) {
       await t.bot("A");      // an opped bot in the arena (creative unless { gamemode })
       await t.setblock(t.at(2, 0, 0), "minecraft:water");
@@ -131,6 +146,6 @@ module.exports = section("world", "fluids", {
 });
 ```
 
-`t` offers `bot`, `cmd` (a command, with its translation keys), `at` (arena offsets), `setblock`, `fill`, `summon`, `isBlock`, `capture` (record packets), `until`, `check`, `equal`, `near` and `onCleanup`.
+`t` offers `bot`, `cmd` (a command, with its translation keys), `at` (arena offsets), `setblock`, `fill`, `summon`, `isBlock`, `capture` (record packets), `until`, `check`, `equal`, `near` and `onCleanup`, plus `version`, `atLeast`, `before` and `data` for version differences. Write raw packets through `lib/packets.js` when it has them.
 
 After adding or renaming features, run `node catalogue.js --write`. It regenerates `features.json` and `servers/template.yaml`, and adds new features to every server's file as incomplete. CI runs `node catalogue.js` to check they are in step.

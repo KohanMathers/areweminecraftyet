@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const { Environment, Test, SetupError, UnreachableError, UntestableError, classify } = require("./harness");
+const versions = require("./version");
 
 const ROOT = path.join(__dirname, "..", "..");
 const FEATURES_DIR = path.join(__dirname, "..", "features");
@@ -43,6 +44,7 @@ function buildCatalogue(tests) {
     subCategory: t.subCategory,
     compliance: t.compliance,
     weight: t.weight,
+    ...(t.since ? { since: t.since } : {}),
   }));
 }
 
@@ -72,6 +74,9 @@ function withTimeout(promise, ms, label) {
 }
 
 async function runOne(env, spec, slot, { timeout = 120000 } = {}) {
+  if (!versions.available(spec)) {
+    return { id: spec.id, status: "unavailable", checks: [], error: `added in ${spec.since}, after ${versions.version()}`, seconds: 0 };
+  }
   const started = Date.now();
   const test = new Test(env, spec, slot);
   const result = { id: spec.id, status: null, checks: test.checks, error: null };
@@ -102,8 +107,9 @@ async function runOne(env, spec, slot, { timeout = 120000 } = {}) {
   return result;
 }
 
-function selectFeatures(features, { only, category, skip }) {
+function selectFeatures(features, { only, category, skip, version }) {
   return features.filter(f =>
+    (!version || versions.available(f, version)) &&
     (!only || only.some(pattern => matches(f.id, pattern))) &&
     (!category || category.includes(f.category) || category.includes(`${f.category}/${f.subCategory}`)) &&
     (!skip || !skip.some(pattern => matches(f.id, pattern))));
@@ -186,7 +192,10 @@ async function runSuite(options, { onResult } = {}) {
   const env = new Environment(options);
   await env.init();
   await preflight(env);
-  let selected = selectFeatures(features, options);
+  const wanted = selectFeatures(features, options);
+  let selected = wanted.filter(f => versions.available(f));
+  const unavailable = wanted.length - selected.length;
+  if (options.onStart) options.onStart({ version: env.version, unavailable });
   if (options.shard) selected = shardFeatures(selected, options.shard);
   const fresh = f => f.category === "world" && f.subCategory === "generation";
   selected = [...selected.filter(fresh), ...selected.filter(f => !fresh(f))];
@@ -213,7 +222,7 @@ async function runSuite(options, { onResult } = {}) {
   } finally {
     env.close();
   }
-  return { features, results };
+  return { features, results, version: env.version, unavailable };
 }
 
 function score(result) {

@@ -64,7 +64,7 @@ module.exports = section("world", "block-updates", {
       await t.setblock(t.at(2, 4, 0), "minecraft:sand");
       await t.setblock(t.at(-2, 4, 0), "minecraft:gravel");
       await t.setblock(t.at(0, 4, 2), "minecraft:anvil");
-      const falling = require("minecraft-data")(require("../../lib/harness").VERSION).entitiesByName.falling_block.id;
+      const falling = t.data.entitiesByName.falling_block.id;
       t.check("they fall as falling block entities", await t.until(() => spawns.of("spawn_entity").filter(d => d.type === falling).length >= 3, { timeout: 2000 }));
       t.check("sand lands on the floor", await waitState(t, t.at(2, 0, 0), "minecraft:sand", 3000));
       t.check("gravel lands", await waitState(t, t.at(-2, 0, 0), "minecraft:gravel", 3000));

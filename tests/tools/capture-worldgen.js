@@ -5,8 +5,10 @@ const path = require("path");
 const { Rcon } = require("../lib/rcon");
 const { SEED, probe, load, unload, passed } = require("../lib/worldgen");
 const { protocolClient } = require("../lib/raw");
+const versions = require("../lib/version");
+const fixtures = require("../lib/fixtures");
+const gamerules = require("../lib/gamerules");
 
-const FIXTURE = path.join(__dirname, "..", "fixtures", "worldgen.json");
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, "").split("=")));
 
 const POINTS = [[-1200, -700], [-640, 1500], [300, -1800], [900, 400], [1700, -300], [-2300, 200],
@@ -184,28 +186,57 @@ for (const [id, structure, dim = "overworld", origin = [0, 0], fromBiome, marker
   };
 }
 
-async function biomeLists(run) {
-  const data = require("minecraft-data")("26.3");
+async function biomeLists(run, version) {
+  const data = versions.mcData(version);
   const all = data.biomesArray.map(b => `minecraft:${b.name}`);
   const nether = ["nether_wastes", "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas"].map(b => `minecraft:${b}`);
   const end = ["the_end", "end_highlands", "end_midlands", "small_end_islands", "end_barrens", "the_void"].map(b => `minecraft:${b}`);
   return { overworld: all.filter(b => !nether.includes(b) && !end.includes(b)), the_nether: nether, the_end: end };
 }
 
+// Structures and blocks a version does not have yet are left out of its recording.
+function forVersion(version) {
+  const blocks = versions.mcData(version).blocksByName;
+  const known = id => id.startsWith("#") || !!blocks[id.replace(/^minecraft:/, "")];
+  for (let i = SURFACE.length - 1; i >= 0; i--) if (!known(SURFACE[i])) SURFACE.splice(i, 1);
+  const since = { "structure-trial-chambers": "1.21" };
+  for (const id of Object.keys(FEATURES)) {
+    const first = since[id] || (id.startsWith("structure-abandoned-camp") ? "26.3" : null);
+    if (first && versions.before(first, version)) delete FEATURES[id];
+  }
+}
+
+async function serverVersion(host) {
+  if (args.version) return args.version;
+  const status = await require("minecraft-protocol").ping({ host, port: Number(args.port || 25611), closeTimeout: 8000 });
+  const version = versions.fromProtocol(status.version.protocol);
+  if (!version) throw new Error(`unknown protocol ${status.version.protocol} (${status.version.name}); pass --version`);
+  return version;
+}
+
 (async () => {
   const host = args.host || "localhost";
+  const version = await serverVersion(host);
+  versions.setVersion(version);
+  forVersion(version);
+  const FIXTURE = fixtures.file("worldgen", version);
+  console.log(`Recording world generation from vanilla ${version} into ${path.relative(process.cwd(), FIXTURE)}`);
   const rcon = await Rcon.connect(host, Number(args["rcon-port"] || 25612), args["rcon-password"] || "parity");
-  const run = cmd => rcon.command(cmd);
+  const run = cmd => {
+    const line = gamerules.translate(cmd, version);
+    return line === null ? Promise.resolve("") : rcon.command(line);
+  };
+  const ticking = versions.atLeast("1.20.3", version);
   const keeper = protocolClient({ host, port: Number(args.port || 25611), username: () => "ParityCapture" }, { username: "ParityCapture" });
   await keeper.wait("login", { state: "play", timeout: 20000 });
   for (const dim of ["overworld", "the_nether", "the_end"]) await run(`execute in minecraft:${dim} run forceload remove all`);
-  await run("tick freeze");
+  if (ticking) await run("tick freeze");
   const seed = await run("seed");
   if (!seed.includes(SEED)) throw new Error(`the server's seed is not ${SEED}: ${seed}`);
   await run("gamerule max_block_modifications 32768");
-  const biomes = await biomeLists(run);
+  const biomes = await biomeLists(run, version);
 
-  const fixture = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, "utf8")) : { seed: SEED, version: "26.3", features: {} };
+  const fixture = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, "utf8")) : { seed: SEED, version, features: {} };
   const only = args.only ? args.only.split(",") : Object.keys(FEATURES);
   for (const id of only) {
     const started = Date.now();
@@ -221,7 +252,7 @@ async function biomeLists(run) {
     fs.mkdirSync(path.dirname(FIXTURE), { recursive: true });
     fs.writeFileSync(FIXTURE, JSON.stringify(fixture, null, 1) + "\n");
   }
-  await run("tick unfreeze");
+  if (ticking) await run("tick unfreeze");
   rcon.close();
   keeper.close();
   process.exit(0);

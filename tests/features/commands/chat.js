@@ -192,6 +192,7 @@ module.exports = section("commands", "chat", {
     name: "/dialog",
     description: "Shows a dialog (from the registry or inline) to players with Show Dialog, and clears it.",
     weight: 0.1,
+    since: "1.21.6",
     async run(t) {
       const bot = await t.bot();
       const seen = t.capture(bot, ["show_dialog", "clear_dialog"]);
@@ -210,6 +211,7 @@ module.exports = section("commands", "chat", {
     name: "/waypoint",
     description: "Lists tracked waypoints (players, for the locator bar) and changes their colour and style.",
     weight: 0.1,
+    since: "1.21.6",
     async run(t) {
       await t.bot("A");
       const other = await t.bot("B");
@@ -342,6 +344,7 @@ module.exports = section("commands", "chat", {
     name: "/posteffect",
     description: "The 26.x /posteffect command adds, lists, removes and clears post-processing effects on players' screens.",
     weight: 0.1,
+    since: "26.3",
     async run(t) {
       const bot = await t.bot();
       const seen = t.capture(bot, ["post_effects"]);

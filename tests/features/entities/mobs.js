@@ -1,10 +1,10 @@
-const fs = require("fs");
-const path = require("path");
 const { section } = require("../../lib/define");
 const { lastNumber } = require("../../lib/combat");
+const fixtures = require("../../lib/fixtures");
 
-const FIXTURE = path.join(__dirname, "..", "..", "fixtures", "mobs.json");
-const recorded = JSON.parse(fs.readFileSync(FIXTURE, "utf8")).mobs;
+// The reference recording decides which mobs have a feature; each run compares against its own version's.
+const recorded = fixtures.reference("mobs").mobs;
+const introduced = fixtures.introduced().entities;
 const MOBS = Object.entries(recorded).map(([name, mob]) => ({ name, ...mob })).sort((a, b) => a.name.localeCompare(b.name));
 const PIN = { slime: "Size:0", magma_cube: "Size:0", sulfur_cube: "Size:0" };
 
@@ -24,8 +24,12 @@ for (const mob of MOBS) {
     name: `Mob: ${mob.displayName}`,
     description: `A ${mob.displayName.toLowerCase()} can be summoned, reaches clients as minecraft:${mob.name}, and starts with vanilla's health and base attributes.`,
     weight: BOSSES.has(mob.name) ? 0.3 : 0.1,
+    ...(introduced[mob.name] ? { since: introduced[mob.name] } : {}),
     async run(t) {
-      const expected = recorded[mob.name];
+      const recording = fixtures.load("mobs", t.version);
+      if (!recording) t.untestable(`no vanilla ${t.version} recording of mobs (run tools/capture-mobs.js against vanilla ${t.version})`);
+      const expected = recording.mobs[mob.name];
+      if (!expected) t.untestable(`the vanilla ${t.version} recording has no ${mob.name}`);
       await t.bot("A");
       const tag = `mob_${mob.name}`;
       t.onCleanup(() => t.cmd(`/kill @e[tag=${tag}]`));

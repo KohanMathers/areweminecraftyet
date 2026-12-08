@@ -189,6 +189,7 @@ module.exports = section("player", "inventory", {
     name: "Pick block",
     description: "Middle-clicking a block (Pick Item From Block) selects it from the inventory, or in creative creates it in the hand.",
     weight: 0.2,
+    since: "1.21.4",
     async run(t) {
       const bot = await t.bot("A");
       await t.cmd("/clear @s");
@@ -266,6 +267,7 @@ module.exports = section("player", "inventory", {
     name: "Bundles",
     description: "Left-clicking items onto a bundle stores them (up to its weight limit), right-clicking it takes one stack out, and Select Bundle Item picks which.",
     weight: 0.2,
+    since: "1.21.2",
     async run(t) {
       const bot = await survivor(t);
       await t.cmd("/item replace entity @s inventory.0 with minecraft:bundle");

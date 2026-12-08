@@ -1,4 +1,4 @@
-const data = require("minecraft-data")(require("./harness").VERSION);
+const { mcData } = require("./version");
 const { placeRaw, rawClick, MODE, FACE } = require("./play");
 const { vec } = require("./harness");
 
@@ -6,7 +6,7 @@ const MENUS = ["generic_9x1", "generic_9x2", "generic_9x3", "generic_9x4", "gene
   "crafter_3x3", "anvil", "beacon", "blast_furnace", "brewing_stand", "crafting", "enchantment", "furnace", "grindstone",
   "hopper", "lectern", "loom", "merchant", "shulker_box", "smithing", "smoker", "cartography_table", "stonecutter"];
 
-const itemName = item => (item && item.itemCount > 0 ? data.items[item.itemId]?.name ?? null : null);
+const itemName = item => (item && item.itemCount > 0 ? mcData().items[item.itemId]?.name ?? null : null);
 
 async function open(t, bot, pos, { face = FACE.up, timeout = 2500 } = {}) {
   const p = vec(pos);

@@ -27,8 +27,7 @@ const sees = (t, bot, name, timeout = 5000) =>
   t.until(() => Object.values(bot.entities).find(e => e.name === name), { timeout });
 
 function spawnsOf(t, bot, name) {
-  const { data } = require("../../lib/entity");
-  const id = data.entitiesByName[name]?.id;
+  const id = t.data.entitiesByName[name]?.id;
   const c = t.capture(bot, ["spawn_entity"]);
   return { seen: () => !!c.first("spawn_entity", d => d.type === id), stop: () => c.stop() };
 }
@@ -49,11 +48,15 @@ async function useOn(t, bot, entity, item) {
   await t.sleep(300);
 }
 
+const ENTITY_SINCE = require("../../lib/fixtures").introduced().entities;
+const since = type => (ENTITY_SINCE[type] ? { since: ENTITY_SINCE[type] } : {});
+
 function undead(type, name) {
   return {
     name: `${name} are undead`,
     description: `${name} are undead: instant health hurts them.`,
     weight: 0.1,
+    ...since(type),
     async run(t) {
       await t.bot("A");
       await mob(t, type, t.at(2, 0, 0), "ud1", still);
@@ -137,6 +140,7 @@ module.exports = section("entities", "behaviours", {
     name: "Shearing bogged",
     description: "Shearing a bogged takes its mushrooms (they drop) and leaves it sheared.",
     weight: 0.1,
+    since: "1.21",
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });
       const b = await mob(t, "bogged", t.at(1, 0, 0), "bg1", `NoAI:1b,${still}`);
@@ -300,6 +304,7 @@ module.exports = section("entities", "behaviours", {
     name: "Sulfur cubes absorbing",
     description: "A sulfur cube takes an item thrown at it into its body.",
     weight: 0.1,
+    since: "26.2",
     async run(t) {
       const bot = await t.bot("A");
       await t.tp(bot, t.at(-8, 0, 8));
@@ -347,6 +352,7 @@ module.exports = section("entities", "behaviours", {
     name: "Parched and weakness",
     description: "Parched (the desert skeleton) cannot be given weakness, which their arrows inflict.",
     weight: 0.1,
+    since: "1.21.11",
     async run(t) {
       await t.bot("A");
       await mob(t, "parched", t.at(2, 0, 0), "pc1", `NoAI:1b`);
@@ -625,6 +631,7 @@ function tamedBy(type, name, food, key, description) {
     name: `Taming ${name.toLowerCase()}`,
     description,
     weight: 0.1,
+    ...since(type),
     timeout: 110000,
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });

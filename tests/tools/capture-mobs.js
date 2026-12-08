@@ -3,10 +3,10 @@
 const fs = require("fs");
 const path = require("path");
 const { Rcon } = require("../lib/rcon");
-const { VERSION } = require("../lib/harness");
-const data = require("minecraft-data")(VERSION);
+const versions = require("../lib/version");
+const fixtures = require("../lib/fixtures");
+const compat = require("../lib/compat");
 
-const FIXTURE = path.join(__dirname, "..", "fixtures", "mobs.json");
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, "").split("=")));
 const SAMPLES = Number(args.samples || 6);
 
@@ -19,7 +19,6 @@ const ATTRIBUTES = ["armor", "armor_toughness", "attack_damage", "attack_knockba
   "tempt_range", "water_movement_efficiency", "waypoint_transmit_range", "waypoint_receive_range", "air_drag_modifier"];
 
 const KINDS = new Set(["mob", "animal", "hostile", "ambient", "water_creature", "passive"]);
-const MOBS = data.entitiesArray.filter(e => KINDS.has(e.type)).map(e => e.name).sort();
 
 const PIN = { slime: "Size:0", magma_cube: "Size:0", sulfur_cube: "Size:0" };
 
@@ -27,6 +26,17 @@ const number = text => {
   const n = String(text).match(/-?\d+(?:\.\d+)?(?:E-?\d+)?/gi);
   return n ? Number(n[n.length - 1]) : null;
 };
+
+// --version wins; otherwise ask the server (its protocol number names the release).
+async function serverVersion(host) {
+  if (args.version) return args.version;
+  const status = await require("minecraft-protocol").ping({ host, port: Number(args.port || 25611), closeTimeout: 8000 });
+  const version = versions.fromProtocol(status.version.protocol);
+  if (!version) throw new Error(`unknown protocol ${status.version.protocol} (${status.version.name}); pass --version`);
+  return version;
+}
+
+let recording = versions.REFERENCE;
 
 async function sample(rcon, type, at) {
   const nbt = ["NoAI:1b", "Silent:1b", "PersistenceRequired:1b", "Invulnerable:1b", 'Tags:["parity_cap"]', "IsBaby:0b", "Age:0"];
@@ -36,7 +46,10 @@ async function sample(rcon, type, at) {
   const sel = "@e[tag=parity_cap,limit=1]";
   const attributes = {};
   for (const a of ATTRIBUTES) {
-    const r = await rcon.command(`attribute ${sel} minecraft:${a} base get`);
+    // Recorded under 26.3's ids; older servers get their own spelling, and lack some attributes.
+    const line = compat.translate(`attribute ${sel} minecraft:${a} base get`, recording);
+    if (line === null) continue;
+    const r = await rcon.command(line);
     if (/Base value/i.test(r)) attributes[a] = number(r);
   }
   const health = number(await rcon.command(`data get entity ${sel} Health`));
@@ -46,9 +59,15 @@ async function sample(rcon, type, at) {
 
 (async () => {
   const host = args.host || "127.0.0.1";
+  const version = await serverVersion(host);
+  recording = version;
+  const data = versions.mcData(version);
+  const MOBS = data.entitiesArray.filter(e => KINDS.has(e.type)).map(e => e.name).sort();
+  const FIXTURE = fixtures.file("mobs", version);
+  console.log(`Recording mobs from vanilla ${version} into ${path.relative(process.cwd(), FIXTURE)}`);
   const rcon = await Rcon.connect(host, Number(args["rcon-port"] || 25612), args["rcon-password"] || "parity");
   const only = args.only ? new Set(args.only.split(",")) : null;
-  const out = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, "utf8")) : { version: VERSION, mobs: {} };
+  const out = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, "utf8")) : { version, mobs: {} };
   const [x, y, z] = [-6000, 150, -6000];
   await rcon.command(`forceload add ${x} ${z}`);
   await rcon.command(`fill ${x - 6} ${y - 1} ${z - 6} ${x + 6} ${y + 12} ${z + 6} minecraft:barrier hollow`);
@@ -81,7 +100,8 @@ async function sample(rcon, type, at) {
   }
   await rcon.command(`fill ${x - 6} ${y - 1} ${z - 6} ${x + 6} ${y + 12} ${z + 6} minecraft:air`);
   await rcon.command(`forceload remove ${x} ${z}`);
-  out.version = VERSION;
+  out.version = version;
+  fs.mkdirSync(path.dirname(FIXTURE), { recursive: true });
   fs.writeFileSync(FIXTURE, JSON.stringify(out, null, 1) + "\n");
   rcon.close();
   console.log(`wrote ${Object.keys(out.mobs).length} mobs to ${FIXTURE}`);

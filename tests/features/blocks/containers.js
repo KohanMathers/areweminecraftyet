@@ -1,7 +1,6 @@
 const { section } = require("../../lib/define");
 const { open, hotbarSlot } = require("../../lib/blocks");
 const { waitState, coords, countEntities } = require("../../lib/world");
-const data = require("minecraft-data")(require("../../lib/harness").VERSION);
 
 async function dispense(t, items, dx = 0, block = "dispenser") {
   const at = t.at(dx, 0, 0);
@@ -133,7 +132,7 @@ module.exports = section("blocks", "containers", {
       await t.tp(bot, t.at(-4, 0, 3));
       const spawns = t.capture(bot, ["spawn_entity"]);
       await dispense(t, item("minecraft:arrow", 3));
-      t.check("it fires an arrow", await t.until(() => spawns.first("spawn_entity", d => d.type === data.entitiesByName.arrow.id), { timeout: 2000 }));
+      t.check("it fires an arrow", await t.until(() => spawns.first("spawn_entity", d => d.type === t.data.entitiesByName.arrow.id), { timeout: 2000 }));
       spawns.stop();
       await t.cmd("/kill @e[type=minecraft:arrow]");
     },
@@ -207,7 +206,7 @@ module.exports = section("blocks", "containers", {
       t.check("a shulker box is placed", await waitState(t, t.at(-2, 0, 0), "minecraft:shulker_box", 2000));
       const spawns = t.capture(bot, ["spawn_entity"]);
       await dispense(t, item("minecraft:tnt"), 3);
-      t.check("TNT comes out primed", await t.until(() => spawns.first("spawn_entity", d => d.type === data.entitiesByName.tnt.id), { timeout: 2000 }));
+      t.check("TNT comes out primed", await t.until(() => spawns.first("spawn_entity", d => d.type === t.data.entitiesByName.tnt.id), { timeout: 2000 }));
       spawns.stop();
       await t.cmd("/kill @e[type=minecraft:tnt]");
     },

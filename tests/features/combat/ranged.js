@@ -1,5 +1,5 @@
 const { section } = require("../../lib/define");
-const data = require("minecraft-data")(require("../../lib/harness").VERSION);
+const { mcData } = require("../../lib/version");
 const { lastNumber, hp, target, noRegen } = require("../../lib/combat");
 const { meta } = require("../../lib/entity");
 
@@ -7,7 +7,7 @@ const ench = (item, enchantments = {}) => {
   const list = Object.entries(enchantments).map(([k, v]) => `"minecraft:${k}":${v}`).join(",");
   return list ? `${item}[enchantments={${list}}]` : item;
 };
-const typeId = name => data.entitiesByName[name]?.id;
+const typeId = name => mcData().entitiesByName[name]?.id;
 
 async function shooter(t, item, extra = []) {
   const op = await t.bot("A");
@@ -96,7 +96,7 @@ async function fish(t, bot, timeout) {
   bot.activateItem();
   const hook = await t.until(() => hooks.first("spawn_entity", d => d.type === typeId("fishing_bobber")), { timeout: 3000 });
   if (!hook) return { hook: null };
-  const bitingIndex = data.entitiesByName.fishing_bobber.metadataKeys.indexOf("biting");
+  const bitingIndex = mcData().entitiesByName.fishing_bobber.metadataKeys.indexOf("biting");
   const bite = await t.until(() => hooks.first("entity_metadata", d => d.entityId === hook.entityId && d.metadata.some(m => m.key === bitingIndex && m.value === true)), { timeout, interval: 50 });
   hooks.stop();
   return { hook, bite };
@@ -179,6 +179,7 @@ module.exports = section("combat", "ranged", {
     name: "Mace smash attack",
     description: "A mace hit after falling over 1.5 blocks is a smash: +4 damage per block for the first 3, then +2; the attacker's fall is cancelled.",
     weight: 0.3,
+    since: "1.21",
     timeout: 60000,
     async run(t) {
       const bot = await shooter(t, "minecraft:mace");
@@ -198,6 +199,7 @@ module.exports = section("combat", "ranged", {
     name: "Spear stab",
     description: "Spears (26.x) stab (Player Action STAB): a piercing attack that hits every entity along its reach.",
     weight: 0.3,
+    since: "1.21.11",
     async run(t) {
       const bot = await shooter(t, "minecraft:iron_spear");
       await t.tp(bot, t.at(0, 0, 0));
@@ -241,6 +243,7 @@ module.exports = section("combat", "ranged", {
     name: "Wind charge",
     description: "A thrown wind charge bursts on impact (an Explosion with knockback that breaks no blocks).",
     weight: 0.2,
+    since: "1.21",
     async run(t) {
       const bot = await shooter(t, "minecraft:wind_charge 4");
       const blasts = t.capture(bot, ["explosion"]);
@@ -265,7 +268,7 @@ module.exports = section("combat", "ranged", {
       await t.cmd("/attribute @e[tag=fr1,limit=1] minecraft:movement_speed base set 0");
       await aim(bot, mob, 0.5);
       bot.activateItem();
-      const hookedIndex = data.entitiesByName.fishing_bobber.metadataKeys.indexOf("hooked_entity");
+      const hookedIndex = mcData().entitiesByName.fishing_bobber.metadataKeys.indexOf("hooked_entity");
       const hooked = await t.until(() => Object.values(bot.entities).find(e => e.name === "fishing_bobber" && e.metadata?.[hookedIndex]), { timeout: 3000 });
       t.check("the bobber hooks the husk", !!hooked);
       const before = mob.position.x;
@@ -456,6 +459,7 @@ module.exports = section("combat", "ranged", {
     name: "Enchantment: Density",
     description: "Density adds 0.5 per level to a mace smash for each block fallen.",
     weight: 0.15,
+    since: "1.21",
     timeout: 60000,
     async run(t) {
       const smash = async (item, tag) => {
@@ -480,6 +484,7 @@ module.exports = section("combat", "ranged", {
     name: "Enchantment: Breach",
     description: "Breach takes 0.15 per level off the target's armour effectiveness (mace 6 against 20 armour, 68% effective: 1.92 plain, 5.52 with Breach IV).",
     weight: 0.15,
+    since: "1.21",
     async run(t) {
       const bot = await shooter(t, ench("minecraft:mace", { breach: 4 }));
       await t.tp(bot, t.at(0, 0, 0));
@@ -496,6 +501,7 @@ module.exports = section("combat", "ranged", {
     name: "Enchantment: Wind Burst",
     description: "A Wind Burst mace smash bursts like a wind charge, launching the attacker back up.",
     weight: 0.15,
+    since: "1.21",
     timeout: 60000,
     async run(t) {
       const bot = await shooter(t, ench("minecraft:mace", { wind_burst: 1 }));
@@ -514,6 +520,7 @@ module.exports = section("combat", "ranged", {
     name: "Enchantment: Lunge",
     description: "Lunge (26.x spears) costs 4 exhaustion per level on each stab and throws the player forward.",
     weight: 0.15,
+    since: "1.21.11",
     async run(t) {
       const bot = await shooter(t, ench("minecraft:iron_spear", { lunge: 3 }));
       await t.tp(bot, t.at(0, 0, 0));

@@ -64,6 +64,7 @@ module.exports = section("server", "data", {
     name: "Game tests",
     description: "The /test command is available and lists or runs registered game tests.",
     weight: 0.1,
+    since: "1.21.5",
     compliance: "optional",
     async run(t) {
       await t.bot("A");

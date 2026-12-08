@@ -1,4 +1,5 @@
 const { section } = require("../../lib/define");
+const packets = require("../../lib/packets");
 const { countEntities } = require("../../lib/world");
 const { lastNumber } = require("../../lib/combat");
 
@@ -16,11 +17,11 @@ const riding = (t, bot, timeout = 2000) => t.until(() => !!bot.vehicle, { timeou
 const ridingOnServer = async (t, bot) => (await t.cmd(`/execute as ${bot.username} on vehicle if entity @s`)).has("commands.execute.conditional.pass");
 
 async function sneakOff(t, bot) {
-  bot._client.write("player_input", { inputs: {} });
+  packets.input(bot, {});
   await t.sleep(100);
-  bot._client.write("player_input", { inputs: { shift: true } });
+  packets.input(bot, { shift: true });
   const off = await t.until(async () => !(await ridingOnServer(t, bot)), { timeout: 2000 });
-  bot._client.write("player_input", { inputs: {} });
+  packets.input(bot, {});
   return off;
 }
 
@@ -63,11 +64,11 @@ module.exports = section("entities", "vehicles", {
       t.onCleanup(() => t.cmd("/kill @e[type=minecraft:oak_chest_boat]"));
       const opened = t.capture(bot, ["open_window"]);
       await bot.lookAt(boat.position.offset(0, 0.3, 0), true);
-      bot._client.write("player_input", { inputs: { shift: true } });
+      packets.input(bot, { shift: true });
       await t.sleep(200);
-      bot._client.write("use_entity", { target: boat.id, hand: "main_hand", location: { x: 0, y: 0.3, z: 0 }, sneaking: true });
+      packets.interactAt(bot, boat.id, { x: 0, y: 0.3, z: 0 }, { sneaking: true });
       t.check("sneak-using it opens its chest", await t.until(() => opened.first("open_window"), { timeout: 2000 }));
-      bot._client.write("player_input", { inputs: {} });
+      packets.input(bot, {});
       opened.stop();
     },
   },
@@ -187,6 +188,7 @@ module.exports = section("entities", "vehicles", {
     name: "Happy ghasts",
     description: "A happy ghast in a harness carries up to four riders.",
     weight: 0.2,
+    since: "1.21.6",
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });
       await t.cmd(`/summon minecraft:happy_ghast ${t.at(4, 1, 0).x + 0.5} ${t.center.y + 1} ${t.center.z + 0.5} {Tags:["hg1"],equipment:{body:{id:"minecraft:white_harness",count:1}}}`);
@@ -293,6 +295,7 @@ module.exports = section("entities", "vehicles", {
     name: "Mannequins",
     description: "Mannequins (player-shaped display entities) reach clients with their pose, profile, immovable flag and description.",
     weight: 0.2,
+    since: "1.21.9",
     async run(t) {
       const bot = await t.bot("A");
       const { meta, pose } = require("../../lib/entity");

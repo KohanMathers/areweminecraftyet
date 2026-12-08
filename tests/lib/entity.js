@@ -1,8 +1,8 @@
-const data = require("minecraft-data")(require("./harness").VERSION);
+const { mcData } = require("./version");
 const { until } = require("./harness");
 
 function metaIndex(entityName, key) {
-  const keys = data.entitiesByName[entityName]?.metadataKeys;
+  const keys = mcData().entitiesByName[entityName]?.metadataKeys;
   if (!keys) return -1;
   return keys.indexOf(key);
 }
@@ -63,4 +63,4 @@ function travelled(samples) {
   return sum;
 }
 
-module.exports = { data, meta, metaIndex, flag, pose, health, waitMeta, waitGone, flatDistance, track, travelled, SHARED_FLAGS };
+module.exports = { mcData, meta, metaIndex, flag, pose, health, waitMeta, waitGone, flatDistance, track, travelled, SHARED_FLAGS };

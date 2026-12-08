@@ -1,10 +1,13 @@
-const fs = require("fs");
-const path = require("path");
 const { section } = require("../../lib/define");
 const { SEED, probe } = require("../../lib/worldgen");
+const fixtures = require("../../lib/fixtures");
 
-const FIXTURE = path.join(__dirname, "..", "..", "fixtures", "worldgen.json");
-const fixture = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, "utf8")) : { features: {} };
+// The reference recording decides which structures have a feature; each run compares against its own version's.
+const fixture = fixtures.reference("worldgen") || { features: {} };
+
+// Structures newer than the oldest tested version (from each version's worldgen/structure registry).
+const STRUCTURE_SINCE = { "structure-trial-chambers": "1.21" };
+const ABANDONED_CAMPS = "26.3";
 
 const DESCRIPTIONS = {
   "terrain-height": ["Terrain height", "The surface and ocean floor heightmaps match vanilla's noise router at points across the world.", 0.6],
@@ -32,20 +35,25 @@ const IDS = [...Object.keys(DESCRIPTIONS), ...Object.keys(fixture.features).filt
 const features = {};
 for (const id of IDS) {
   const [name, description, weight] = describe(id);
+  const since = STRUCTURE_SINCE[id] || (id.startsWith("structure-abandoned-camp") ? ABANDONED_CAMPS : undefined);
   features[id.startsWith("structure-") ? id : `worldgen-${id}`] = {
     name,
     description,
     weight,
     timeout: 300000,
+    ...(since ? { since } : {}),
     async run(t) {
-      const probes = fixture.features[id];
-      if (!probes || !probes.length) t.untestable("no vanilla reference recorded (run tools/capture-worldgen.js)");
+      const recording = fixtures.load("worldgen", t.version);
+      const probes = recording?.features[id];
+      if (!probes || !probes.length) t.untestable(`no vanilla ${t.version} reference recorded (run tools/capture-worldgen.js against vanilla ${t.version})`);
       await t.bot("A", { arena: false });
       const seed = await t.cmd("/seed");
       if (!seed.text.includes(SEED)) t.untestable(`the world's seed must be ${SEED} (got ${seed.text})`);
       const run = cmd => t.cmd(`/${cmd}`, { timeout: 30000 }).then(r => r.text);
-      await t.cmd("/tick freeze");
-      t.onCleanup(() => t.cmd("/tick unfreeze"));
+      if (t.atLeast("1.20.3")) {
+        await t.cmd("/tick freeze");
+        t.onCleanup(() => t.cmd("/tick unfreeze"));
+      }
       for (const { label, spec, expected } of probes) {
         let actual;
         try {

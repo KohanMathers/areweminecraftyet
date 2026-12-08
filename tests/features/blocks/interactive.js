@@ -312,6 +312,7 @@ module.exports = section("blocks", "interactive", {
     name: "Shelves",
     description: "Shelves (26.x) hold up to three items and swap them with the player's hand.",
     weight: 0.1,
+    since: "1.21.9",
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });
       await t.setblock(t.at(2, 0, 0), "minecraft:oak_shelf[facing=west]");
@@ -325,6 +326,7 @@ module.exports = section("blocks", "interactive", {
     name: "Crafters",
     description: "A crafter opens its 3x3 menu; slots can be disabled (Change Container Slot State), stored in the block's data.",
     weight: 0.2,
+    since: "1.21",
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });
       await t.setblock(t.at(2, 0, 0), "minecraft:crafter[orientation=west_up]");
@@ -340,6 +342,7 @@ module.exports = section("blocks", "interactive", {
     name: "Copper golem statues",
     description: "Using a copper golem statue (26.x) changes its pose.",
     weight: 0.1,
+    since: "1.21.9",
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });
       await t.setblock(t.at(2, 0, 0), "minecraft:copper_golem_statue[copper_golem_pose=standing,facing=west]");

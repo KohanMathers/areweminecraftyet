@@ -875,6 +875,10 @@ footer {
     color: var(--green-hi);
 }
 
+.modal-bucket-unavailable summary {
+    color: var(--muted);
+}
+
 .modal-category {
     padding: 4px 16px 14px;
 }
@@ -912,6 +916,18 @@ footer {
 
 .modal-feature-complete {
     border-left-color: var(--green);
+}
+
+.modal-feature-unavailable {
+    border-left-color: var(--border);
+    opacity: .75;
+}
+
+.modal-feature-since {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 6px;
 }
 
 .modal-feature-name {

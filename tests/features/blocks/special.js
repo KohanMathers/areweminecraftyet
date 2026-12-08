@@ -182,6 +182,7 @@ module.exports = section("blocks", "special", {
     name: "Trial spawners",
     description: "A trial spawner detects survival players (with mob spawning on), goes active and spawns its mobs.",
     weight: 0.3,
+    since: "1.21",
     timeout: 60000,
     async run(t) {
       await t.bot("A");
@@ -200,6 +201,7 @@ module.exports = section("blocks", "special", {
     name: "Vaults",
     description: "A vault unlocks with a trial key from a nearby player and ejects its loot, once per player.",
     weight: 0.3,
+    since: "1.21",
     timeout: 60000,
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });

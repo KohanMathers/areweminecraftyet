@@ -4,10 +4,33 @@ const mc = require("minecraft-protocol");
 const { section } = require("../../lib/define");
 const { exchange, handshake, loginStart, readString, protocolClient } = require("../../lib/raw");
 const { translateKeys, normalize } = require("../../lib/chat");
-const { VERSION } = require("../../lib/harness");
+const { version: VERSION, mcData, compare } = require("../../lib/version");
 
-const PROTOCOL = require("minecraft-data")(VERSION).version.version;
-const OLD_PROTOCOL = require("minecraft-data")("26.1").version.version;
+const PROTOCOL = () => mcData().version.version;
+// Any lower protocol number is "older"; one below the server's is always another release or snapshot.
+const OLD_PROTOCOL = () => PROTOCOL() - 1;
+
+// Entries in each synced registry, counted from each server jar's data/minecraft folder. A version
+// takes the newest row at or below it; 1.20.2 to 1.20.4 sent registries in another shape, so the
+// rows start at 1.21.8 (the oldest target with per-registry packets).
+const REGISTRIES = ["worldgen/biome", "chat_type", "dimension_type", "damage_type", "enchantment", "painting_variant",
+  "banner_pattern", "jukebox_song", "trim_pattern", "trim_material", "wolf_variant", "cat_variant", "instrument", "dialog",
+  "timeline", "world_clock"];
+const REGISTRY_COUNTS = {
+  "1.21.8": [65, 7, 4, 49, 42, 51, 43, 21, 18, 11, 9, 11, 8, 3, null, null],
+  "1.21.11": [65, 7, 4, 50, 43, 51, 43, 21, 18, 11, 9, 11, 8, 3, 4, null],
+  "26.1": [65, 7, 4, 50, 43, 51, 43, 21, 18, 11, 9, 11, 8, 3, 4, 2],
+  "26.2": [66, 7, 4, 51, 43, 51, 43, 22, 18, 11, 9, 11, 8, 3, 4, 2],
+  "26.3": [67, 7, 4, 51, 43, 51, 43, 22, 18, 11, 9, 11, 8, 3, 4, 2],
+};
+// How many registries the configuration phase syncs in all (recorded from vanilla).
+const SYNCED = { "26.3": 32 };
+
+function registryCounts(version) {
+  const row = Object.keys(REGISTRY_COUNTS).filter(v => compare(v, version) <= 0).sort(compare).pop();
+  if (!row) return {};
+  return Object.fromEntries(REGISTRIES.map((id, i) => [`minecraft:${id}`, REGISTRY_COUNTS[row][i]]).filter(([, n]) => n !== null));
+}
 
 function offlineUuid(name) {
   const hash = crypto.createHash("md5").update(`OfflinePlayer:${name}`).digest();
@@ -34,8 +57,8 @@ module.exports = section("networking", "protocol", {
     weight: 0.3,
     async run(t) {
       const status = await mc.ping({ host: t.env.host, port: t.env.port, closeTimeout: 5000 });
-      t.equal("version name", status.version?.name, VERSION);
-      t.equal("protocol number", status.version?.protocol, PROTOCOL);
+      t.equal("version name", status.version?.name, VERSION());
+      t.equal("protocol number", status.version?.protocol, PROTOCOL());
       t.check("player counts are numbers", Number.isInteger(status.players?.max) && Number.isInteger(status.players?.online), status.players);
       t.check("description is a text component", status.description !== undefined, status.description);
       t.check("ping is echoed", typeof status.latency === "number" && status.latency >= 0, status.latency);
@@ -59,7 +82,7 @@ module.exports = section("networking", "protocol", {
       const text = reply.length > 3 ? reply.subarray(3).swap16().toString("utf16le") : "";
       const fields = text.split("\u0000");
       t.equal("uses the 1.6 reply format", fields[0], "§1");
-      t.equal("carries the version name", fields[2], VERSION);
+      t.equal("carries the version name", fields[2], VERSION());
       t.check("carries player counts", fields.length >= 6 && /^\d+$/.test(fields[4]) && /^\d+$/.test(fields[5]), fields);
     },
   },
@@ -75,7 +98,8 @@ module.exports = section("networking", "protocol", {
         t.check("login succeeds", !!success);
         t.equal("offline UUID", success?.uuid, offlineUuid(t.env.username("Login")));
         t.equal("username echoed", success?.username, t.env.username("Login"));
-        t.check("configuration follows", !!(await client.wait("finish_configuration", { state: "configuration" })));
+        // The configuration phase arrived in 1.20.2; before it login went straight to play.
+        if (t.atLeast("1.20.2")) t.check("configuration follows", !!(await client.wait("finish_configuration", { state: "configuration" })));
         t.check("play begins with Login (play)", !!(await client.wait("login", { state: "play" })));
       } finally {
         client.close();
@@ -95,7 +119,8 @@ module.exports = section("networking", "protocol", {
         t.equal("threshold is 256", compress?.threshold, 256);
         const order = client.packets.map(p => p.name);
         t.check("before Login Success", order.indexOf("compress") >= 0 && order.indexOf("compress") < order.indexOf("success"), order.slice(0, 4));
-        const registries = await client.wait("registry_data", { state: "configuration" });
+        // Registries are the first large packet: in configuration from 1.20.2, inside Login (play) before.
+        const registries = t.atLeast("1.20.2") ? await client.wait("registry_data", { state: "configuration" }) : await client.wait("login", { state: "play" });
         t.check("large packets decompress", !!registries);
         t.check("play state reached through compression", !!(await client.wait("login", { state: "play" })));
       } finally {
@@ -123,7 +148,7 @@ module.exports = section("networking", "protocol", {
         }
         t.equal("RSA key is 1024 bits", bits, 1024);
         t.equal("verify token is 4 bytes", request?.verifyToken?.length, 4);
-        t.check("asks the client to authenticate", request?.shouldAuthenticate === true, request?.shouldAuthenticate);
+        if (t.atLeast("1.20.5")) t.check("asks the client to authenticate", request?.shouldAuthenticate === true, request?.shouldAuthenticate);
         await client.ended(15000);
         const disconnect = client.of("disconnect", "login")[0];
         const keys = disconnect ? translateKeys(normalize(disconnect.reason)) : [];
@@ -138,23 +163,20 @@ module.exports = section("networking", "protocol", {
     name: "Configuration Phase",
     description: "Known packs (minecraft:core 26.3), every synced registry, tags, feature flags and the brand channel, then Finish Configuration.",
     weight: 0.6,
+    since: "1.20.2",
     async run(t) {
       const client = protocolClient(t.env, { username: t.env.username("Cfg") });
       try {
         await client.wait("finish_configuration", { state: "configuration" });
         const packs = client.of("select_known_packs")[0];
-        t.check("offers minecraft:core " + VERSION,
-          (packs?.packs || []).some(p => p.namespace === "minecraft" && p.id === "core" && p.version === VERSION), packs);
+        if (t.atLeast("1.20.5")) {
+          t.check("offers minecraft:core " + VERSION(),
+            (packs?.packs || []).some(p => p.namespace === "minecraft" && p.id === "core" && p.version === VERSION()), packs);
+        }
         const registries = new Map(client.of("registry_data").map(r => [r.id, r.entries.length]));
-        const expected = {
-          "minecraft:worldgen/biome": 67, "minecraft:chat_type": 7, "minecraft:dimension_type": 4,
-          "minecraft:damage_type": 51, "minecraft:enchantment": 43, "minecraft:painting_variant": 51,
-          "minecraft:banner_pattern": 43, "minecraft:jukebox_song": 22, "minecraft:trim_pattern": 18,
-          "minecraft:trim_material": 11, "minecraft:wolf_variant": 9, "minecraft:cat_variant": 11,
-          "minecraft:instrument": 8, "minecraft:dialog": 3, "minecraft:timeline": 4, "minecraft:world_clock": 2,
-        };
+        const expected = registryCounts(t.version);
         for (const [id, count] of Object.entries(expected)) t.equal(`${id} has ${count} entries`, registries.get(id), count);
-        t.equal("32 registries synced", registries.size, 32);
+        if (SYNCED[t.version]) t.equal(`${SYNCED[t.version]} registries synced`, registries.size, SYNCED[t.version]);
         const tags = client.of("tags")[0];
         const tagged = new Set((tags?.tags || []).map(x => x.tagType));
         t.check("block, item, entity and fluid tags sent",
@@ -213,6 +235,7 @@ module.exports = section("networking", "protocol", {
     name: "Ping Request",
     description: "Play-state Ping Request is answered with a Pong Response carrying the same payload.",
     weight: 0.1,
+    since: "1.20.2",
     async run(t) {
       const bot = await t.bot("A", { arena: false, reset: false });
       const seen = t.capture(bot, ["ping_response"]);
@@ -229,6 +252,7 @@ module.exports = section("networking", "protocol", {
     name: "Chunk Batching",
     description: "Chunks are sent between Chunk Batch Start and Finished (with the batch size), and further batches wait for the client's Chunk Batch Received.",
     weight: 0.4,
+    since: "1.20.2",
     async run(t) {
       const client = protocolClient(t.env, { username: t.env.username("Batch") });
       try {
@@ -271,11 +295,11 @@ module.exports = section("networking", "protocol", {
     description: "A client on another protocol version is turned away during login with the vanilla outdated/incompatible message.",
     weight: 0.1,
     async run(t) {
-      const older = await loginRejection(t.env, OLD_PROTOCOL, 2);
+      const older = await loginRejection(t.env, OLD_PROTOCOL(), 2);
       const keys = older ? translateKeys(older) : [];
       t.check("older client is refused", !!older);
       t.check("with multiplayer.disconnect.incompatible", keys.includes("multiplayer.disconnect.incompatible"), keys);
-      t.check("naming the server's version", JSON.stringify(older || {}).includes(VERSION), older);
+      t.check("naming the server's version", JSON.stringify(older || {}).includes(VERSION()), older);
     },
   },
 
@@ -283,8 +307,9 @@ module.exports = section("networking", "protocol", {
     name: "Transfer Intent",
     description: "A handshake with the transfer intent is refused while accepts-transfers is false (the default).",
     weight: 0.1,
+    since: "1.20.5",
     async run(t) {
-      const reason = await loginRejection(t.env, PROTOCOL, 3);
+      const reason = await loginRejection(t.env, PROTOCOL(), 3);
       const keys = reason ? translateKeys(reason) : [];
       t.check("transfer is refused", !!reason);
       t.check("with multiplayer.disconnect.transfers_disabled", keys.includes("multiplayer.disconnect.transfers_disabled"), keys);

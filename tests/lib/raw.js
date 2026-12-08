@@ -1,7 +1,8 @@
 const net = require("net");
 const mc = require("minecraft-protocol");
 
-const { VERSION, UnreachableError, until } = require("./harness");
+const { UnreachableError, until } = require("./harness");
+const versions = require("./version");
 
 function varint(value) {
   const bytes = [];
@@ -89,7 +90,7 @@ function readString(data, offset = 0) {
   return data.toString("utf8", offset + length.size, offset + length.size + length.value);
 }
 
-function protocolClient(env, { username, port, keepAlive = true, version = VERSION, ...options } = {}) {
+function protocolClient(env, { username, port, keepAlive = true, version = versions.version(), ...options } = {}) {
   const client = mc.createClient({
     host: env.host,
     port: port || env.port,

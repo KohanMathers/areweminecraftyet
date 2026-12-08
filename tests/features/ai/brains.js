@@ -1,4 +1,5 @@
 const { section } = require("../../lib/define");
+const packets = require("../../lib/packets");
 const { countEntities, coords, rule } = require("../../lib/world");
 const { meta } = require("../../lib/entity");
 const { lastNumber } = require("../../lib/combat");
@@ -185,6 +186,7 @@ module.exports = section("ai", "brains", {
     name: "Armadillos rolling up",
     description: "An armadillo rolls up (armadillo_state) when a player sprints near it or it is hurt.",
     weight: 0.1,
+    since: "1.20.5",
     async run(t) {
       const bot = await t.bot("A");
       const a = await t.summon("minecraft:armadillo", t.at(2, 0, 0), '{Tags:["ar1"]}');
@@ -237,6 +239,7 @@ module.exports = section("ai", "brains", {
     name: "Breezes",
     description: "A breeze shoots wind charges at a survival player.",
     weight: 0.2,
+    since: "1.21",
     async run(t) {
       const bot = await t.bot("A");
       const v = await t.bot("V", { gamemode: "survival" });
@@ -252,6 +255,7 @@ module.exports = section("ai", "brains", {
     name: "Creakings",
     description: "A creaking cannot move while a player is looking at it (can_move false).",
     weight: 0.2,
+    since: "1.21.4",
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });
       await t.cmd("/time set midnight");
@@ -283,6 +287,7 @@ module.exports = section("ai", "brains", {
     name: "Copper golems sorting",
     description: "A copper golem takes items from a copper chest and puts them into a nearby chest.",
     weight: 0.2,
+    since: "1.21.9",
     timeout: 120000,
     async run(t) {
       await t.bot("A");
@@ -411,9 +416,9 @@ module.exports = section("ai", "brains", {
       bot.activateEntity(c);
       t.check("the player mounts the camel", await t.until(() => bot.vehicle?.id === c.id, { timeout: 3000 }));
       await t.sleep(500);
-      bot._client.write("entity_action", { entityId: bot.entity.id, actionId: "start_riding_jump", jumpBoost: 100 });
+      packets.ridingJump(bot, true, 100);
       t.check("it dashes (dash flag)", await t.until(() => meta(c, "dash") === true, { timeout: 2000 }), meta(c, "dash"));
-      bot._client.write("entity_action", { entityId: bot.entity.id, actionId: "stop_riding_jump", jumpBoost: 0 });
+      packets.ridingJump(bot, false);
     },
   },
 

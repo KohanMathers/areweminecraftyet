@@ -1,8 +1,8 @@
 const { section } = require("../../lib/define");
-const { data, meta } = require("../../lib/entity");
+const { mcData, meta } = require("../../lib/entity");
 const { translateKeys, normalize } = require("../../lib/chat");
 
-const effectId = name => Object.values(data.effects).find(e => e.name.toLowerCase() === name.replace(/_/g, "").toLowerCase())?.id;
+const effectId = name => Object.values(mcData().effects).find(e => e.name.toLowerCase() === name.replace(/_/g, "").toLowerCase())?.id;
 
 async function survivor(t, suffix = "A") {
   const bot = await t.bot(suffix, { gamemode: "survival" });
@@ -223,7 +223,7 @@ module.exports = section("player", "state", {
       t.check("change is synced", await t.until(() => attribute(bot, "max_health")?.value === 30, { timeout: 2000 }));
       await t.cmd("/effect give @s minecraft:instant_health 1 3 true");
       t.check("healing goes up to the new maximum", await t.until(() => bot.health === 30, { timeout: 2000 }), bot.health);
-      await t.cmd("/attribute @s minecraft:max_health base reset");
+      await t.cmd(t.atLeast("1.21.2") ? "/attribute @s minecraft:max_health base reset" : "/attribute @s minecraft:max_health base set 20");
       t.check("reset lowers health to the cap", await t.until(() => bot.health === 20, { timeout: 2000 }), bot.health);
     },
   },

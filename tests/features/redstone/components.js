@@ -1,7 +1,6 @@
 const { section } = require("../../lib/define");
 const { waitState, coords, countEntities, rule } = require("../../lib/world");
 const { placeRaw, FACE } = require("../../lib/play");
-const data = require("minecraft-data")(require("../../lib/harness").VERSION);
 
 async function power(t, pos) {
   for (let p = 0; p <= 15; p++) if (await t.isBlock(pos, `minecraft:redstone_wire[power=${p}]`)) return p;
@@ -16,6 +15,24 @@ const on = (t, pos, block = "minecraft:redstone_block") => t.setblock(pos, block
 const off = (t, pos) => t.setblock(pos, "minecraft:air");
 
 const lit = (t, pos, timeout = 1500) => waitState(t, pos, "minecraft:redstone_lamp[lit=true]", timeout, 50);
+
+// Before copper bulbs (1.21) a redstone lamp shows a pulse: count the times the client sees it light.
+async function lampPulses(t, bot, pos) {
+  await t.setblock(pos, "minecraft:redstone_lamp[lit=false]");
+  await t.sleep(400);
+  let lit = 0;
+  const onUpdate = (before, after) => {
+    if (after?.position?.equals(pos) && after.getProperties?.().lit === true && before?.getProperties?.().lit !== true) lit++;
+  };
+  bot.world.on("blockUpdate", onUpdate);
+  return {
+    count: () => lit,
+    stop() {
+      bot.world.removeListener("blockUpdate", onUpdate);
+      return lit;
+    },
+  };
+}
 
 module.exports = section("redstone", "components", {
   "redstone-wire": {
@@ -171,8 +188,15 @@ module.exports = section("redstone", "components", {
     description: "An observer sends a 2-tick pulse out of its back when the block it faces changes.",
     weight: 0.3,
     async run(t) {
-      await t.bot("A");
+      const bot = await t.bot("A");
       await t.setblock(t.at(0, 0, 0), "minecraft:observer[facing=west]");
+      if (t.before("1.21")) {
+        const lamp = await lampPulses(t, bot, t.at(1, 0, 0));
+        await t.setblock(t.at(-1, 0, 0), "minecraft:stone");
+        await t.sleep(1000);
+        t.equal("a change in front pulses the lamp behind it once", lamp.stop(), 1);
+        return;
+      }
       await t.setblock(t.at(1, 0, 0), "minecraft:copper_bulb[lit=false]");
       await t.sleep(400);
       await t.setblock(t.at(-1, 0, 0), "minecraft:stone");
@@ -433,7 +457,7 @@ module.exports = section("redstone", "components", {
       const spawns = t.capture(bot, ["spawn_entity"]);
       await t.setblock(t.at(4, 0, 0), "minecraft:tnt");
       await t.setblock(t.at(4, 0, 1), "minecraft:lever[face=floor,facing=north,powered=true]");
-      t.check("the TNT is primed", await t.until(() => spawns.first("spawn_entity", d => d.type === data.entitiesByName.tnt.id), { timeout: 2000 }));
+      t.check("the TNT is primed", await t.until(() => spawns.first("spawn_entity", d => d.type === t.data.entitiesByName.tnt.id), { timeout: 2000 }));
       spawns.stop();
     },
   },
@@ -495,6 +519,7 @@ module.exports = section("redstone", "components", {
     name: "Copper bulbs",
     description: "A copper bulb toggles on each rising edge of power and holds its state.",
     weight: 0.2,
+    since: "1.21",
     async run(t) {
       await t.bot("A");
       await t.setblock(t.at(0, 0, 0), "minecraft:copper_bulb[lit=false]");
@@ -512,6 +537,7 @@ module.exports = section("redstone", "components", {
     name: "Crafters and redstone",
     description: "A pulse makes a crafter craft its grid's recipe and eject the result.",
     weight: 0.2,
+    since: "1.21",
     async run(t) {
       const bot = await t.bot("A");
       await t.tp(bot, t.at(-8, 0, 8));
@@ -546,8 +572,16 @@ module.exports = section("redstone", "components", {
     description: "A lightning rod struck by lightning gives a full signal for a moment.",
     weight: 0.1,
     async run(t) {
-      await t.bot("A");
+      const bot = await t.bot("A");
       await t.setblock(t.at(3, 0, 0), "minecraft:lightning_rod");
+      if (t.before("1.21")) {
+        const lamp = await lampPulses(t, bot, t.at(4, 0, 0));
+        await t.cmd(`/summon minecraft:lightning_bolt ${t.at(3, 0, 0).x + 0.5} ${t.center.y + 1} ${t.center.z + 0.5}`);
+        t.check("the rod's pulse lights the lamp beside it", await t.until(() => lamp.count() > 0, { timeout: 2000 }));
+        lamp.stop();
+        await t.fill(t.at(1, 0, -2), t.at(5, 2, 2), "minecraft:air");
+        return;
+      }
       await t.setblock(t.at(4, 0, 0), "minecraft:copper_bulb[lit=false]");
       await t.cmd(`/summon minecraft:lightning_bolt ${t.at(3, 0, 0).x + 0.5} ${t.center.y + 1} ${t.center.z + 0.5}`);
       t.check("the rod's pulse toggles the bulb beside it", await waitState(t, t.at(4, 0, 0), "minecraft:copper_bulb[lit=true]", 2000, 50));

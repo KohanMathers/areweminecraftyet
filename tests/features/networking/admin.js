@@ -2,7 +2,7 @@ const dgram = require("dgram");
 
 const { section } = require("../../lib/define");
 const { Rcon } = require("../../lib/rcon");
-const { VERSION } = require("../../lib/harness");
+const { version } = require("../../lib/version");
 
 function querySession(host, port) {
   const socket = dgram.createSocket("udp4");
@@ -123,7 +123,7 @@ module.exports = section("networking", "admin", {
       const values = {};
       for (let i = 0; i + 1 < pairs.length; i += 2) values[pairs[i]] = pairs[i + 1];
       t.check("full stat answers", full && full[0] === 0);
-      t.equal("full stat version", values.version, VERSION);
+      t.equal("full stat version", values.version, version());
       t.equal("full stat game id", values.game_id, "MINECRAFT");
       t.check("full stat lists the player", players.split("\0").includes(bot.username), players);
     },

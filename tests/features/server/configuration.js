@@ -2,13 +2,13 @@ const mc = require("minecraft-protocol");
 const { section } = require("../../lib/define");
 const { placeRaw, FACE } = require("../../lib/play");
 
-const { VERSION } = require("../../lib/harness");
+const { version } = require("../../lib/version");
 
 const status = t => mc.ping({ host: t.env.host, port: t.env.port, closeTimeout: 5000 });
 
 function join(t, suffix) {
   return new Promise(resolve => {
-    const c = mc.createClient({ host: t.env.host, port: t.env.port, username: t.env.username(suffix), auth: "offline", version: VERSION });
+    const c = mc.createClient({ host: t.env.host, port: t.env.port, username: t.env.username(suffix), auth: "offline", version: version() });
     const out = {};
     c.on("login", p => { out.login = p; });
     c.on("difficulty", p => { out.difficulty = p; });
@@ -132,7 +132,7 @@ module.exports = section("server", "configuration", {
       t.onCleanup(() => t.cmd("/whitelist off"));
       const name = t.env.username(`W${Date.now() % 1000}`).toLowerCase();
       const refused = await new Promise(resolve => {
-        const c = mc.createClient({ host: t.env.host, port: t.env.port, username: name, auth: "offline", version: require("../../lib/harness").VERSION });
+        const c = mc.createClient({ host: t.env.host, port: t.env.port, username: name, auth: "offline", version: version() });
         c.on("disconnect", p => resolve(JSON.stringify(p.reason)));
         c.on("kick_disconnect", p => resolve(JSON.stringify(p.reason)));
         c.on("login", () => { c.end(); resolve(null); });
@@ -143,7 +143,7 @@ module.exports = section("server", "configuration", {
       await t.cmd(`/whitelist add ${name}`);
       t.onCleanup(() => t.cmd(`/whitelist remove ${name}`));
       const allowed = await new Promise(resolve => {
-        const c = mc.createClient({ host: t.env.host, port: t.env.port, username: name, auth: "offline", version: require("../../lib/harness").VERSION });
+        const c = mc.createClient({ host: t.env.host, port: t.env.port, username: name, auth: "offline", version: version() });
         c.on("login", () => { c.end(); resolve(true); });
         c.on("disconnect", () => resolve(false));
         c.on("kick_disconnect", () => resolve(false));
@@ -242,6 +242,7 @@ module.exports = section("server", "configuration", {
     name: "Pausing when empty",
     description: "With pause-when-empty-seconds at its default (60), the server stops ticking a minute after the last player leaves (game time stands still), and starts again when someone joins.",
     weight: 0.2,
+    since: "1.21.2",
     timeout: 150000,
     async run(t) {
       const rcon = t.env.rcon;

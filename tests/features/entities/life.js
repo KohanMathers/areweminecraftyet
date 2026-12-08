@@ -2,7 +2,6 @@ const { section } = require("../../lib/define");
 const { countEntities, rule, coords } = require("../../lib/world");
 const { placeRaw, FACE, rawClick, MODE } = require("../../lib/play");
 const { lastNumber } = require("../../lib/combat");
-const data = require("minecraft-data")(require("../../lib/harness").VERSION);
 
 const has = async (t, cmd) => (await t.cmd(cmd)).has("commands.execute.conditional.pass");
 
@@ -348,7 +347,7 @@ module.exports = section("entities", "life", {
       t.onCleanup(() => t.cmd("/kill @e[type=minecraft:snow_golem]"));
       await t.fill(t.at(3, 0, 0), t.at(3, 1, 0), "minecraft:snow_block");
       await t.cmd(`/setblock ${coords(t.at(3, 2, 0))} minecraft:carved_pumpkin`);
-      t.check("a snow golem appears", await t.until(() => spawns.first("spawn_entity", d => d.type === data.entitiesByName.snow_golem.id), { timeout: 2000 }));
+      t.check("a snow golem appears", await t.until(() => spawns.first("spawn_entity", d => d.type === t.data.entitiesByName.snow_golem.id), { timeout: 2000 }));
       t.check("and the blocks are used up", !(await t.isBlock(t.at(3, 0, 0), "minecraft:snow_block")) && !(await t.isBlock(t.at(3, 1, 0), "minecraft:snow_block")));
       spawns.stop();
     },

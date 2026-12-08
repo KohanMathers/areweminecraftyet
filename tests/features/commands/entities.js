@@ -69,6 +69,7 @@ module.exports = section("commands", "entities", {
     name: "/rotate",
     description: "Turns an entity to a rotation or to face a position or entity.",
     weight: 0.1,
+    since: "1.21.2",
     async run(t) {
       await t.bot();
       const cow = await t.summon("minecraft:cow", t.at(3, 0, 0), "{NoAI:1b,Rotation:[0f,0f]}");
@@ -178,15 +179,20 @@ module.exports = section("commands", "entities", {
       t.check("get reports 0.1", get.has("commands.attribute.value.get.success") && Math.abs(lastNum(get.text) - 0.1) < 1e-6, get.text);
       const base = await t.cmd("/attribute @s minecraft:max_health base get");
       t.check("base get reports 20", base.has("commands.attribute.base_value.get.success") && lastNum(base.text) === 20, base.text);
-      await t.cmd("/attribute @s minecraft:max_health modifier add parity:bonus 10 add_value");
+      // Modifiers were keyed by UUID (with a name, and the operation called "add") until 1.21 gave them ids.
+      const modifier = t.atLeast("1.21") ? "parity:bonus" : "5b0c3f4e-1d2a-4c6b-9e8f-7a6b5c4d3e2f";
+      const add = t.atLeast("1.21") ? `${modifier} 10 add_value` : `${modifier} parity_bonus 10 add`;
+      await t.cmd(`/attribute @s minecraft:max_health modifier add ${add}`);
       const total = await t.cmd("/attribute @s minecraft:max_health get");
       t.check("modifiers apply (30)", lastNum(total.text) === 30, total.text);
-      const listed = await t.cmd("/attribute @s minecraft:max_health modifier value get parity:bonus");
+      const listed = await t.cmd(`/attribute @s minecraft:max_health modifier value get ${modifier}`);
       t.check("modifier value reads back", lastNum(listed.text) === 10, listed.text);
-      const remove = await t.cmd("/attribute @s minecraft:max_health modifier remove parity:bonus");
+      const remove = await t.cmd(`/attribute @s minecraft:max_health modifier remove ${modifier}`);
       t.check("modifier removes", remove.has("commands.attribute.modifier.remove.success"), remove.keys);
-      const reset = await t.cmd("/attribute @s minecraft:max_health base reset");
-      t.check("base reset", reset.ok, reset.keys);
+      if (t.atLeast("1.21.2")) {
+        const reset = await t.cmd("/attribute @s minecraft:max_health base reset");
+        t.check("base reset", reset.ok, reset.keys);
+      }
     },
   },
 
@@ -382,6 +388,7 @@ module.exports = section("commands", "entities", {
     name: "/swing",
     description: "The 26.x /swing command makes entities swing a hand, which watchers see.",
     weight: 0.1,
+    since: "26.3",
     async run(t) {
       await t.bot("A");
       const watcher = await t.bot("B");

@@ -4,8 +4,19 @@ const { Vec3 } = require("vec3");
 
 const { translateKeys, plainText, looksLikeError, normalize } = require("./chat");
 const { Rcon } = require("./rcon");
+const versions = require("./version");
+const gamerules = require("./gamerules");
+const compat = require("./compat");
 
-const VERSION = "26.3";
+// Rewrites a command line for the version under test; null means it has no equivalent there.
+function forVersion(line) {
+  return compat.translate(line, versions.version());
+}
+
+// The name a client on the version under test uses for something 26.3 calls `name`.
+function local(name, options) {
+  return compat.nameFor(name, versions.version(), options);
+}
 const ARENA_Y = 200;
 const ARENA_SPACING = 80;
 const ARENA_COLUMNS = 24;
@@ -62,6 +73,8 @@ class Environment {
     this.onlinePort = options.onlinePort || null;
     this.restartHook = options.restart || null;
     this.verbose = !!options.verbose;
+    this.forcedVersion = options.version || null;
+    this.version = null;
     this.rcon = null;
   }
 
@@ -77,13 +90,23 @@ class Environment {
       }
     }
     this.status = status;
-    const protocol = require("minecraft-data")(VERSION).version.version;
-    if (status?.version?.protocol !== protocol) {
+    const protocol = status?.version?.protocol;
+    const detected = versions.fromProtocol(protocol);
+    if (this.forcedVersion && versions.mcData(this.forcedVersion)?.version.version !== protocol) {
+      throw new SetupError(`--version=${this.forcedVersion} was given, but the server speaks protocol ${protocol} (${detected || status?.version?.name})`);
+    }
+    const version = this.forcedVersion || detected;
+    if (!version) {
       throw new SetupError(
-        `the server speaks protocol ${status?.version?.protocol} (${status?.version?.name}); these tests are for ` +
-        `Minecraft ${VERSION} (protocol ${protocol})`
+        `the server speaks protocol ${protocol} (${status?.version?.name}), which the client stack does not know. ` +
+        `Tested versions: ${versions.TARGETS.join(", ")}`
       );
     }
+    if (!versions.TARGETS.includes(version)) {
+      console.error(`Warning: ${version} is not one of the versions the tests are checked against (${versions.TARGETS.join(", ")}); expect some false failures.`);
+    }
+    versions.setVersion(version);
+    this.version = version;
     if (this.rconConfig) {
       try {
         this.rcon = await Rcon.connect(this.host, this.rconConfig.port, this.rconConfig.password);
@@ -192,7 +215,7 @@ async function spawnBot(env, username, { timeout = 30000, settle = 400, botOptio
       port: env.port,
       username,
       auth: "offline",
-      version: VERSION,
+      version: versions.version(),
       hideErrors: true,
       checkTimeoutInterval: 90000,
       ...botOptions,
@@ -253,8 +276,11 @@ async function command(bot, text, { timeout = 2500, quiet = 250, expect = 1 } = 
       messages.push(normalize(data.message || data.unsignedChatContent || data.plainMessage || data.formattedMessage));
     }
   };
+  const line = forVersion(text.startsWith("/") ? text : `/${text}`);
+  if (line === null) {
+    return { messages: [], keys: [], text: "", ok: false, error: true, skipped: true, has: () => false };
+  }
   bot.recorder.listeners.add(listener);
-  const line = text.startsWith("/") ? text : `/${text}`;
   try {
     bot.chat(line);
     const deadline = Date.now() + timeout;
@@ -291,7 +317,10 @@ async function sendAll(bot, lines, { timeout = 4000 } = {}) {
   };
   bot.recorder.listeners.add(listener);
   try {
-    for (const line of lines) bot.chat(line.startsWith("/") ? line : `/${line}`);
+    for (const line of lines) {
+      const translated = forVersion(line.startsWith("/") ? line : `/${line}`);
+      if (translated !== null) bot.chat(translated);
+    }
     bot.chat("/execute if entity @s");
     await until(() => done, { timeout, interval: 25 });
   } finally {
@@ -311,6 +340,22 @@ class Test {
     const gx = slot % ARENA_COLUMNS;
     const gz = Math.floor(slot / ARENA_COLUMNS);
     this.center = new Vec3(ARENA_ORIGIN + gx * ARENA_SPACING, ARENA_Y, ARENA_ORIGIN + gz * ARENA_SPACING);
+  }
+
+  get version() {
+    return versions.version();
+  }
+
+  get data() {
+    return versions.mcData();
+  }
+
+  atLeast(min) {
+    return versions.atLeast(min);
+  }
+
+  before(max) {
+    return versions.before(max);
   }
 
   check(name, passed, detail) {
@@ -364,7 +409,7 @@ class Test {
       "/experience set @s 0 points",
       "/effect give @s minecraft:instant_health 1 10 true",
       "/effect give @s minecraft:saturation 1 10 true",
-      "/attribute @s minecraft:movement_speed base reset",
+      versions.atLeast(compat.UNPREFIXED_IN) ? "/attribute @s minecraft:movement_speed base reset" : "/attribute @s minecraft:movement_speed base set 0.1",
     ];
     await sendAll(bot, lines);
     await until(() => bot.health >= 20 && bot.food === 20, { timeout: 2000 });
@@ -474,7 +519,7 @@ class Test {
 
   async setblock(pos, state, { bot, mode = "" } = {}) {
     const b = bot || this.bots.get("A");
-    const name = state.replace(/^minecraft:/, "").replace(/[[{].*$/, "");
+    const name = local(state.replace(/^minecraft:/, "").replace(/[[{].*$/, ""));
     const reply = await command(b, `/setblock ${coords(pos)} ${state}${mode ? " " + mode : ""}`, { timeout: 1500 });
     await until(() => b.blockAt(vec(pos))?.name === name, { timeout: 2000 });
     return reply;
@@ -486,7 +531,7 @@ class Test {
   }
 
   waitBlock(pos, fn, timeout = 5000, bot) {
-    const test = typeof fn === "string" ? b => b?.name === fn.replace(/^minecraft:/, "") : fn;
+    const test = typeof fn === "string" ? b => b?.name === local(fn.replace(/^minecraft:/, "")) : fn;
     return until(() => {
       const block = this.block(pos, bot);
       return block && test(block) ? block : null;
@@ -495,7 +540,7 @@ class Test {
 
   async summon(type, pos, nbt = "", { bot, timeout = 3000 } = {}) {
     const b = bot || this.bots.get("A");
-    const name = type.replace(/^minecraft:/, "");
+    const name = local(type.replace(/^minecraft:/, ""), { entity: true });
     const p = vec(pos);
     const target = new Vec3(p.x + (Number.isInteger(p.x) ? 0.5 : 0), p.y, p.z + (Number.isInteger(p.z) ? 0.5 : 0));
     const before = new Set(Object.keys(b.entities));
@@ -506,7 +551,7 @@ class Test {
 
   entities(type, { bot, near, radius = 30 } = {}) {
     const b = bot || this.bots.get("A");
-    const name = type ? type.replace(/^minecraft:/, "") : null;
+    const name = type ? local(type.replace(/^minecraft:/, ""), { entity: true }) : null;
     const centre = near ? vec(near) : this.center;
     return Object.values(b.entities).filter(e =>
       e !== b.entity && (!name || e.name === name) && e.position.distanceTo(centre) <= radius);
@@ -514,7 +559,7 @@ class Test {
 
   async give(bot, item, count = 1) {
     const b = bot || this.bots.get("A");
-    const name = item.replace(/^minecraft:/, "").replace(/[[{].*$/, "");
+    const name = local(item.replace(/^minecraft:/, "").replace(/[[{].*$/, ""));
     const before = b.inventory.items().filter(i => i.name === name).reduce((n, i) => n + i.count, 0);
     await command(b, `/give @s ${item} ${count}`, { timeout: 1500 });
     return until(() => b.inventory.items().filter(i => i.name === name).reduce((n, i) => n + i.count, 0) >= before + count, { timeout: 2000 });
@@ -522,7 +567,7 @@ class Test {
 
   async hold(bot, item, count = 1) {
     const b = bot || this.bots.get("A");
-    const name = item.replace(/^minecraft:/, "").replace(/[[{].*$/, "");
+    const name = local(item.replace(/^minecraft:/, "").replace(/[[{].*$/, ""));
     await this.give(b, item, count);
     const stack = b.inventory.items().find(i => i.name === name);
     if (!stack) return null;
@@ -571,7 +616,7 @@ function classify(checks) {
 }
 
 module.exports = {
-  VERSION, Environment, Test, SetupError, UnreachableError, UntestableError,
+  versions, gamerules, compat, forVersion, local, Environment, Test, SetupError, UnreachableError, UntestableError,
   classify, command, capture, spawnBot, ensureOp, quit, rootCommands,
   sleep, ticks, until, vec, coords, Vec3,
 };

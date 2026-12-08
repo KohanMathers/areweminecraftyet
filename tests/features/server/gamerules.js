@@ -1,6 +1,8 @@
 const { section } = require("../../lib/define");
+const packets = require("../../lib/packets");
 const { health } = require("../../lib/entity");
 const { translateKeys, normalize } = require("../../lib/chat");
+const gamerules = require("../../lib/gamerules");
 
 const DEFAULTS = {
   advance_time: "true", advance_weather: "true", allow_entering_nether_using_portals: "true", block_drops: "true",
@@ -24,7 +26,10 @@ const PREFLIGHT_CHANGED = new Set(["advance_time", "advance_weather", "spawn_mob
 async function read(t, name) {
   const reply = await t.cmd(`/gamerule ${name}`);
   const match = /(-?\d+|true|false)\)?\s*$/.exec(reply.text.trim());
-  return match ? match[1] : null;
+  if (!match) return null;
+  // Before 1.21.11 some rules were their opposite (raids was disableRaids); read them back as the new rule.
+  if (gamerules.inverted(name, t.version) && /^(true|false)$/.test(match[1])) return match[1] === "true" ? "false" : "true";
+  return match[1];
 }
 
 async function rule(t, name, value) {
@@ -80,6 +85,7 @@ function feature(name, title, description, weight, test) {
       name: `Game Rule: ${name}`,
       description: `${title}. ${description}`,
       weight,
+      ...(gamerules.since(name) ? { since: gamerules.since(name) } : {}),
       async run(t) {
         await basics(t, name);
         if (test) await test(t);
@@ -428,7 +434,7 @@ module.exports = section("server", "gamerules", {
       await t.sleep(300);
       const corrections = t.capture(bot, ["position"]);
       bot.physicsEnabled = false;
-      bot._client.write("position", { x: t.at(6, 0, 0).x + 0.5, y: t.center.y, z: t.center.z + 0.5, flags: { onGround: true, hasHorizontalCollision: false } });
+      packets.position(bot, { x: t.at(6, 0, 0).x + 0.5, y: t.center.y, z: t.center.z + 0.5 });
       await t.sleep(800);
       bot.physicsEnabled = true;
       corrections.stop();

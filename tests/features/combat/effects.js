@@ -1,5 +1,8 @@
 const { section } = require("../../lib/define");
 const { flag } = require("../../lib/entity");
+const { introduced } = require("../../lib/fixtures");
+
+const SINCE = introduced().effects;
 
 const ORDER = [
   "speed", "slowness", "haste", "mining_fatigue", "strength", "instant_health", "instant_damage", "jump_boost",
@@ -54,6 +57,7 @@ function effect(name, description, weight, check, { amplifier = 1, seconds = 30,
       name: `Effect: ${title}`,
       description,
       weight,
+      ...(SINCE[name] ? { since: SINCE[name] } : {}),
       timeout: 150000,
       async run(t) {
         const bot = await subject(t);

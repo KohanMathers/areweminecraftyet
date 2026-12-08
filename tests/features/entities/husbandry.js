@@ -21,11 +21,14 @@ function uuidArray(uuid) {
   return "I;" + [0, 8, 16, 24].map(i => parseInt(hex.slice(i, i + 8), 16) | 0).join(",");
 }
 
+const ENTITY_SINCE = require("../../lib/fixtures").introduced().entities;
+
 function breeding(type, food, extra = "") {
   return {
     name: `Breeding: ${type.replace(/_/g, " ")}`,
     description: `Two adult ${type.replace(/_/g, " ")}s fed ${food.replace(/^minecraft:/, "").replace(/_/g, " ")} fall in love (InLove) and produce a baby.`,
     weight: 0.1,
+    ...(ENTITY_SINCE[type] ? { since: ENTITY_SINCE[type] } : {}),
     timeout: 60000,
     async run(t) {
       const bot = await t.bot("A", { gamemode: "survival" });
