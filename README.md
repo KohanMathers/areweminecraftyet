@@ -28,6 +28,7 @@ Make sure to update `servers.json` with the following syntax
 ```
 **IMPORTANT:**
 - If your server is a `reimplementation`, you must also add a `servers/[id].yaml` copied from `servers/template.yaml` with the features each moved to their respective status category. This is validated in CI: the file must exist and account for every feature listed in `servers/template.yaml` (no missing or unrecognized features).
+- Every feature has an automated test (mineflayer bots against your running server, each test verified against vanilla 26.3). Rather than filling the file in by hand, run the tests and let them write it: `cd tests && npm run setup && node run.js --port=25565 --rcon-port=25575 --rcon-password=... --server=[id] --write`. See [tests/README.md](tests/README.md) for the reference server settings.
 - Forks do not need a `servers/[id].yaml` file and are always shown at 0% / `forked` compliance, since they intentionally diverge from vanilla behavior.
 - Compliance is no longer set by hand. For reimplementations, it is computed from `servers/[id].yaml`: each `complete` feature is worth 1 point, each `inDev` feature is worth 0.5 points, and the total number of features listed in the file is the denominator. The resulting percentage decides the tier:
   - `full` (100%) — All mechanics, quirks, and known vanilla bugs are matched. No intentional behavioral deviations.

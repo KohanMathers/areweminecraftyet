@@ -1,2 +1,6 @@
 .idea/
 *.iml
+tests/node_modules/
+tests/vendor/
+tests/.cache/
+tests/results/

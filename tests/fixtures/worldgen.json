@@ -1,0 +1,3617 @@
+{
+ "seed": "8675309",
+ "version": "26.3",
+ "features": {
+  "terrain-height": [
+   {
+    "label": "surface at -1200,-700",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -1200,
+     "z": -700,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at -640,1500",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -640,
+     "z": 1500,
+     "heightmap": "world_surface"
+    },
+    "expected": 89
+   },
+   {
+    "label": "surface at 300,-1800",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 300,
+     "z": -1800,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at 900,400",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 900,
+     "z": 400,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at 1700,-300",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 1700,
+     "z": -300,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at -2300,200",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -2300,
+     "z": 200,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at 450,-480",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 450,
+     "z": -480,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at -50,-900",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -50,
+     "z": -900,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at 2600,1900",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 2600,
+     "z": 1900,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at -1800,-2100",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -1800,
+     "z": -2100,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "surface at 3300,-1200",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 3300,
+     "z": -1200,
+     "heightmap": "world_surface"
+    },
+    "expected": 119
+   },
+   {
+    "label": "surface at -3100,2700",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -3100,
+     "z": 2700,
+     "heightmap": "world_surface"
+    },
+    "expected": 63
+   },
+   {
+    "label": "ocean floor at -1200,-700",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -1200,
+     "z": -700,
+     "heightmap": "ocean_floor"
+    },
+    "expected": 49
+   },
+   {
+    "label": "ocean floor at -640,1500",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -640,
+     "z": 1500,
+     "heightmap": "ocean_floor"
+    },
+    "expected": 88
+   },
+   {
+    "label": "ocean floor at 300,-1800",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 300,
+     "z": -1800,
+     "heightmap": "ocean_floor"
+    },
+    "expected": 63
+   },
+   {
+    "label": "ocean floor at 900,400",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 900,
+     "z": 400,
+     "heightmap": "ocean_floor"
+    },
+    "expected": 41
+   },
+   {
+    "label": "ocean floor at 1700,-300",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": 1700,
+     "z": -300,
+     "heightmap": "ocean_floor"
+    },
+    "expected": 37
+   },
+   {
+    "label": "ocean floor at -2300,200",
+    "spec": {
+     "kind": "height",
+     "dim": "overworld",
+     "x": -2300,
+     "z": 200,
+     "heightmap": "ocean_floor"
+    },
+    "expected": 56
+   }
+  ],
+  "biome-placement": [
+   {
+    "label": "biome at -1200,-700",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -1200,
+      64,
+      -700
+     ],
+     "candidates": [
+      "minecraft:warm_ocean"
+     ]
+    },
+    "expected": "minecraft:warm_ocean"
+   },
+   {
+    "label": "biome at -640,1500",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -640,
+      64,
+      1500
+     ],
+     "candidates": [
+      "minecraft:savanna"
+     ]
+    },
+    "expected": "minecraft:savanna"
+   },
+   {
+    "label": "biome at 300,-1800",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      300,
+      64,
+      -1800
+     ],
+     "candidates": [
+      "minecraft:savanna"
+     ]
+    },
+    "expected": "minecraft:savanna"
+   },
+   {
+    "label": "biome at 900,400",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      900,
+      64,
+      400
+     ],
+     "candidates": [
+      "minecraft:deep_cold_ocean"
+     ]
+    },
+    "expected": "minecraft:deep_cold_ocean"
+   },
+   {
+    "label": "biome at 1700,-300",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      1700,
+      64,
+      -300
+     ],
+     "candidates": [
+      "minecraft:deep_cold_ocean"
+     ]
+    },
+    "expected": "minecraft:deep_cold_ocean"
+   },
+   {
+    "label": "biome at -2300,200",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -2300,
+      64,
+      200
+     ],
+     "candidates": [
+      "minecraft:river"
+     ]
+    },
+    "expected": "minecraft:river"
+   },
+   {
+    "label": "biome at 450,-480",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      450,
+      64,
+      -480
+     ],
+     "candidates": [
+      "minecraft:dark_forest"
+     ]
+    },
+    "expected": "minecraft:dark_forest"
+   },
+   {
+    "label": "biome at -50,-900",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -50,
+      64,
+      -900
+     ],
+     "candidates": [
+      "minecraft:lukewarm_ocean"
+     ]
+    },
+    "expected": "minecraft:lukewarm_ocean"
+   },
+   {
+    "label": "biome at 2600,1900",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      2600,
+      64,
+      1900
+     ],
+     "candidates": [
+      "minecraft:forest"
+     ]
+    },
+    "expected": "minecraft:forest"
+   },
+   {
+    "label": "biome at -1800,-2100",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -1800,
+      64,
+      -2100
+     ],
+     "candidates": [
+      "minecraft:lukewarm_ocean"
+     ]
+    },
+    "expected": "minecraft:lukewarm_ocean"
+   },
+   {
+    "label": "biome at 3300,-1200",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      3300,
+      64,
+      -1200
+     ],
+     "candidates": [
+      "minecraft:dripstone_caves"
+     ]
+    },
+    "expected": "minecraft:dripstone_caves"
+   },
+   {
+    "label": "biome at -3100,2700",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -3100,
+      64,
+      2700
+     ],
+     "candidates": [
+      "minecraft:lukewarm_ocean"
+     ]
+    },
+    "expected": "minecraft:lukewarm_ocean"
+   },
+   {
+    "label": "cave biome at -1200,-20,-700",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -1200,
+      -20,
+      -700
+     ],
+     "candidates": [
+      "minecraft:warm_ocean"
+     ]
+    },
+    "expected": "minecraft:warm_ocean"
+   },
+   {
+    "label": "cave biome at -640,-20,1500",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      -640,
+      -20,
+      1500
+     ],
+     "candidates": [
+      "minecraft:savanna"
+     ]
+    },
+    "expected": "minecraft:savanna"
+   },
+   {
+    "label": "cave biome at 300,-20,-1800",
+    "spec": {
+     "kind": "biome",
+     "dim": "overworld",
+     "pos": [
+      300,
+      -20,
+      -1800
+     ],
+     "candidates": [
+      "minecraft:dripstone_caves"
+     ]
+    },
+    "expected": "minecraft:dripstone_caves"
+   },
+   {
+    "label": "nearest desert",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:desert"
+    },
+    "expected": [
+     -864,
+     64,
+     -864
+    ]
+   },
+   {
+    "label": "nearest jungle",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:jungle"
+    },
+    "expected": [
+     416,
+     64,
+     -576
+    ]
+   },
+   {
+    "label": "nearest badlands",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:badlands"
+    },
+    "expected": [
+     -704,
+     64,
+     -960
+    ]
+   },
+   {
+    "label": "nearest mushroom_fields",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:mushroom_fields"
+    },
+    "expected": [
+     1472,
+     64,
+     352
+    ]
+   },
+   {
+    "label": "nearest cherry_grove",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:cherry_grove"
+    },
+    "expected": [
+     -320,
+     64,
+     384
+    ]
+   },
+   {
+    "label": "nearest ice_spikes",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:ice_spikes"
+    },
+    "expected": [
+     -128,
+     64,
+     4320
+    ]
+   },
+   {
+    "label": "nearest mangrove_swamp",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:mangrove_swamp"
+    },
+    "expected": [
+     32,
+     64,
+     2240
+    ]
+   },
+   {
+    "label": "nearest pale_garden",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:pale_garden"
+    },
+    "expected": [
+     3168,
+     128,
+     -1344
+    ]
+   },
+   {
+    "label": "nearest deep_dark",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:deep_dark"
+    },
+    "expected": [
+     -832,
+     0,
+     512
+    ]
+   },
+   {
+    "label": "nearest dripstone_caves",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:dripstone_caves"
+    },
+    "expected": [
+     -64,
+     0,
+     0
+    ]
+   },
+   {
+    "label": "nearest lush_caves",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "biome",
+     "id": "minecraft:lush_caves"
+    },
+    "expected": [
+     224,
+     0,
+     -192
+    ]
+   }
+  ],
+  "surface-rules": [
+   {
+    "label": "top block at -1200,-700",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      -1200,
+      62,
+      -700
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at -640,1500",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      -640,
+      88,
+      1500
+     ],
+     "candidates": [
+      "minecraft:short_grass"
+     ]
+    },
+    "expected": "minecraft:short_grass"
+   },
+   {
+    "label": "top block at 300,-1800",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      300,
+      62,
+      -1800
+     ],
+     "candidates": [
+      "minecraft:grass_block"
+     ]
+    },
+    "expected": "minecraft:grass_block"
+   },
+   {
+    "label": "top block at 900,400",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      900,
+      62,
+      400
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at 1700,-300",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      1700,
+      62,
+      -300
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at -2300,200",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      -2300,
+      62,
+      200
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at 450,-480",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      450,
+      62,
+      -480
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at -50,-900",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      -50,
+      62,
+      -900
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at 2600,1900",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      2600,
+      62,
+      1900
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at -1800,-2100",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      -1800,
+      62,
+      -2100
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   },
+   {
+    "label": "top block at 3300,-1200",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      3300,
+      118,
+      -1200
+     ],
+     "candidates": [
+      "minecraft:pale_moss_block"
+     ]
+    },
+    "expected": "minecraft:pale_moss_block"
+   },
+   {
+    "label": "top block at -3100,2700",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      -3100,
+      62,
+      2700
+     ],
+     "candidates": [
+      "minecraft:water"
+     ]
+    },
+    "expected": "minecraft:water"
+   }
+  ],
+  "bedrock-layer": [
+   {
+    "label": "bedrock in chunk 0,0 (y -64..-60)",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      0,
+      -64,
+      0
+     ],
+     "to": [
+      15,
+      -60,
+      15
+     ],
+     "block": "minecraft:bedrock"
+    },
+    "expected": 756
+   },
+   {
+    "label": "bedrock in chunk -40,25 (y -64..-60)",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -640,
+      -64,
+      400
+     ],
+     "to": [
+      -625,
+      -60,
+      415
+     ],
+     "block": "minecraft:bedrock"
+    },
+    "expected": 763
+   },
+   {
+    "label": "bedrock in chunk 60,-90 (y -64..-60)",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      960,
+      -64,
+      -1440
+     ],
+     "to": [
+      975,
+      -60,
+      -1425
+     ],
+     "block": "minecraft:bedrock"
+    },
+    "expected": 781
+   },
+   {
+    "label": "nether roof bedrock in chunk 3,3",
+    "spec": {
+     "kind": "count",
+     "dim": "the_nether",
+     "from": [
+      48,
+      123,
+      48
+     ],
+     "to": [
+      63,
+      127,
+      63
+     ],
+     "block": "minecraft:bedrock"
+    },
+    "expected": 757
+   }
+  ],
+  "caves-carvers": [
+   {
+    "label": "air underground in chunk -75,31",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -1200,
+      -58,
+      496
+     ],
+     "to": [
+      -1185,
+      30,
+      511
+     ],
+     "block": "minecraft:air"
+    },
+    "expected": 671
+   },
+   {
+    "label": "cave air in chunk -75,31",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -1200,
+      -58,
+      496
+     ],
+     "to": [
+      -1185,
+      30,
+      511
+     ],
+     "block": "minecraft:cave_air"
+    },
+    "expected": 0
+   },
+   {
+    "label": "air underground in chunk 44,-12",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      704,
+      -58,
+      -192
+     ],
+     "to": [
+      719,
+      30,
+      -177
+     ],
+     "block": "minecraft:air"
+    },
+    "expected": 120
+   },
+   {
+    "label": "cave air in chunk 44,-12",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      704,
+      -58,
+      -192
+     ],
+     "to": [
+      719,
+      30,
+      -177
+     ],
+     "block": "minecraft:cave_air"
+    },
+    "expected": 52
+   },
+   {
+    "label": "air underground in chunk 10,90",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      160,
+      -58,
+      1440
+     ],
+     "to": [
+      175,
+      30,
+      1455
+     ],
+     "block": "minecraft:air"
+    },
+    "expected": 9347
+   },
+   {
+    "label": "cave air in chunk 10,90",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      160,
+      -58,
+      1440
+     ],
+     "to": [
+      175,
+      30,
+      1455
+     ],
+     "block": "minecraft:cave_air"
+    },
+    "expected": 0
+   }
+  ],
+  "aquifers": [
+   {
+    "label": "water underground in chunk -75,31",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -1200,
+      -50,
+      496
+     ],
+     "to": [
+      -1185,
+      40,
+      511
+     ],
+     "block": "minecraft:water"
+    },
+    "expected": 1
+   },
+   {
+    "label": "lava deep in chunk -75,31",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -1200,
+      -64,
+      496
+     ],
+     "to": [
+      -1185,
+      -40,
+      511
+     ],
+     "block": "minecraft:lava"
+    },
+    "expected": 0
+   },
+   {
+    "label": "water underground in chunk 44,-12",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      704,
+      -50,
+      -192
+     ],
+     "to": [
+      719,
+      40,
+      -177
+     ],
+     "block": "minecraft:water"
+    },
+    "expected": 0
+   },
+   {
+    "label": "lava deep in chunk 44,-12",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      704,
+      -64,
+      -192
+     ],
+     "to": [
+      719,
+      -40,
+      -177
+     ],
+     "block": "minecraft:lava"
+    },
+    "expected": 0
+   },
+   {
+    "label": "water underground in chunk 10,90",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      160,
+      -50,
+      1440
+     ],
+     "to": [
+      175,
+      40,
+      1455
+     ],
+     "block": "minecraft:water"
+    },
+    "expected": 1
+   },
+   {
+    "label": "lava deep in chunk 10,90",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      160,
+      -64,
+      1440
+     ],
+     "to": [
+      175,
+      -40,
+      1455
+     ],
+     "block": "minecraft:lava"
+    },
+    "expected": 0
+   },
+   {
+    "label": "water underground in chunk -20,-60",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -320,
+      -50,
+      -960
+     ],
+     "to": [
+      -305,
+      40,
+      -945
+     ],
+     "block": "minecraft:water"
+    },
+    "expected": 1495
+   },
+   {
+    "label": "lava deep in chunk -20,-60",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -320,
+      -64,
+      -960
+     ],
+     "to": [
+      -305,
+      -40,
+      -945
+     ],
+     "block": "minecraft:lava"
+    },
+    "expected": 0
+   }
+  ],
+  "ore-distribution": [
+   {
+    "label": "coal ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:coal_ore"
+    },
+    "expected": 205
+   },
+   {
+    "label": "coal ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_coal_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "iron ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:iron_ore"
+    },
+    "expected": 91
+   },
+   {
+    "label": "iron ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_iron_ore"
+    },
+    "expected": 5
+   },
+   {
+    "label": "copper ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:copper_ore"
+    },
+    "expected": 109
+   },
+   {
+    "label": "copper ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_copper_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "gold ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:gold_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "gold ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_gold_ore"
+    },
+    "expected": 29
+   },
+   {
+    "label": "redstone ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:redstone_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "redstone ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_redstone_ore"
+    },
+    "expected": 45
+   },
+   {
+    "label": "lapis ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:lapis_ore"
+    },
+    "expected": 10
+   },
+   {
+    "label": "lapis ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_lapis_ore"
+    },
+    "expected": 16
+   },
+   {
+    "label": "diamond ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:diamond_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "diamond ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_diamond_ore"
+    },
+    "expected": 32
+   },
+   {
+    "label": "emerald ore (stone) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      0,
+      -528
+     ],
+     "to": [
+      415,
+      127,
+      -513
+     ],
+     "block": "minecraft:emerald_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "emerald ore (deepslate) in chunk 25,-33",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      400,
+      -64,
+      -528
+     ],
+     "to": [
+      415,
+      15,
+      -513
+     ],
+     "block": "minecraft:deepslate_emerald_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "coal ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:coal_ore"
+    },
+    "expected": 80
+   },
+   {
+    "label": "coal ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_coal_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "iron ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:iron_ore"
+    },
+    "expected": 31
+   },
+   {
+    "label": "iron ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_iron_ore"
+    },
+    "expected": 27
+   },
+   {
+    "label": "copper ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:copper_ore"
+    },
+    "expected": 54
+   },
+   {
+    "label": "copper ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_copper_ore"
+    },
+    "expected": 34
+   },
+   {
+    "label": "gold ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:gold_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "gold ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_gold_ore"
+    },
+    "expected": 30
+   },
+   {
+    "label": "redstone ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:redstone_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "redstone ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_redstone_ore"
+    },
+    "expected": 17
+   },
+   {
+    "label": "lapis ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:lapis_ore"
+    },
+    "expected": 21
+   },
+   {
+    "label": "lapis ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_lapis_ore"
+    },
+    "expected": 2
+   },
+   {
+    "label": "diamond ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:diamond_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "diamond ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_diamond_ore"
+    },
+    "expected": 13
+   },
+   {
+    "label": "emerald ore (stone) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      0,
+      112
+     ],
+     "to": [
+      -961,
+      127,
+      127
+     ],
+     "block": "minecraft:emerald_ore"
+    },
+    "expected": 0
+   },
+   {
+    "label": "emerald ore (deepslate) in chunk -61,7",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      -976,
+      -64,
+      112
+     ],
+     "to": [
+      -961,
+      15,
+      127
+     ],
+     "block": "minecraft:deepslate_emerald_ore"
+    },
+    "expected": 0
+   }
+  ],
+  "trees-vegetation": [
+   {
+    "label": "oak logs in the forest at 244,628",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      228,
+      50,
+      612
+     ],
+     "to": [
+      259,
+      81,
+      643
+     ],
+     "block": "minecraft:oak_log[axis=y]"
+    },
+    "expected": 11
+   },
+   {
+    "label": "oak leaves in the forest at 244,628",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      228,
+      60,
+      612
+     ],
+     "to": [
+      259,
+      91,
+      643
+     ],
+     "block": "minecraft:oak_leaves[distance=1,persistent=false,waterlogged=false]"
+    },
+    "expected": 15
+   },
+   {
+    "label": "short grass in the forest at 244,628",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      228,
+      50,
+      612
+     ],
+     "to": [
+      259,
+      81,
+      643
+     ],
+     "block": "minecraft:short_grass"
+    },
+    "expected": 3
+   },
+   {
+    "label": "spruce logs in the taiga at 692,84",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      676,
+      50,
+      68
+     ],
+     "to": [
+      707,
+      81,
+      99
+     ],
+     "block": "minecraft:spruce_log[axis=y]"
+    },
+    "expected": 143
+   },
+   {
+    "label": "spruce leaves in the taiga at 692,84",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      676,
+      60,
+      68
+     ],
+     "to": [
+      707,
+      91,
+      99
+     ],
+     "block": "minecraft:spruce_leaves[distance=1,persistent=false,waterlogged=false]"
+    },
+    "expected": 189
+   },
+   {
+    "label": "short grass in the taiga at 692,84",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      676,
+      50,
+      68
+     ],
+     "to": [
+      707,
+      81,
+      99
+     ],
+     "block": "minecraft:short_grass"
+    },
+    "expected": 4
+   },
+   {
+    "label": "birch logs in the birch_forest at 276,404",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      260,
+      50,
+      388
+     ],
+     "to": [
+      291,
+      81,
+      419
+     ],
+     "block": "minecraft:birch_log[axis=y]"
+    },
+    "expected": 0
+   },
+   {
+    "label": "birch leaves in the birch_forest at 276,404",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      260,
+      60,
+      388
+     ],
+     "to": [
+      291,
+      91,
+      419
+     ],
+     "block": "minecraft:birch_leaves[distance=1,persistent=false,waterlogged=false]"
+    },
+    "expected": 0
+   },
+   {
+    "label": "short grass in the birch_forest at 276,404",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      260,
+      50,
+      388
+     ],
+     "to": [
+      291,
+      81,
+      419
+     ],
+     "block": "minecraft:short_grass"
+    },
+    "expected": 0
+   },
+   {
+    "label": "jungle logs in the jungle at 84,-268",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      68,
+      50,
+      -284
+     ],
+     "to": [
+      99,
+      81,
+      -253
+     ],
+     "block": "minecraft:jungle_log[axis=y]"
+    },
+    "expected": 91
+   },
+   {
+    "label": "jungle leaves in the jungle at 84,-268",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      68,
+      60,
+      -284
+     ],
+     "to": [
+      99,
+      91,
+      -253
+     ],
+     "block": "minecraft:jungle_leaves[distance=1,persistent=false,waterlogged=false]"
+    },
+    "expected": 35
+   },
+   {
+    "label": "short grass in the jungle at 84,-268",
+    "spec": {
+     "kind": "count",
+     "dim": "overworld",
+     "from": [
+      68,
+      50,
+      -284
+     ],
+     "to": [
+      99,
+      81,
+      -253
+     ],
+     "block": "minecraft:short_grass"
+    },
+    "expected": 77
+   }
+  ],
+  "nether-terrain": [
+   {
+    "label": "netherrack in chunk 45,-20",
+    "spec": {
+     "kind": "count",
+     "dim": "the_nether",
+     "from": [
+      720,
+      0,
+      -320
+     ],
+     "to": [
+      735,
+      127,
+      -305
+     ],
+     "block": "minecraft:netherrack"
+    },
+    "expected": 29069
+   },
+   {
+    "label": "lava in chunk 45,-20",
+    "spec": {
+     "kind": "count",
+     "dim": "the_nether",
+     "from": [
+      720,
+      0,
+      -320
+     ],
+     "to": [
+      735,
+      127,
+      -305
+     ],
+     "block": "minecraft:lava"
+    },
+    "expected": 109
+   },
+   {
+    "label": "biome at chunk 45,-20",
+    "spec": {
+     "kind": "biome",
+     "dim": "the_nether",
+     "pos": [
+      728,
+      64,
+      -312
+     ],
+     "candidates": [
+      "minecraft:crimson_forest"
+     ]
+    },
+    "expected": "minecraft:crimson_forest"
+   },
+   {
+    "label": "netherrack in chunk -30,12",
+    "spec": {
+     "kind": "count",
+     "dim": "the_nether",
+     "from": [
+      -480,
+      0,
+      192
+     ],
+     "to": [
+      -465,
+      127,
+      207
+     ],
+     "block": "minecraft:netherrack"
+    },
+    "expected": 26258
+   },
+   {
+    "label": "lava in chunk -30,12",
+    "spec": {
+     "kind": "count",
+     "dim": "the_nether",
+     "from": [
+      -480,
+      0,
+      192
+     ],
+     "to": [
+      -465,
+      127,
+      207
+     ],
+     "block": "minecraft:lava"
+    },
+    "expected": 1231
+   },
+   {
+    "label": "biome at chunk -30,12",
+    "spec": {
+     "kind": "biome",
+     "dim": "the_nether",
+     "pos": [
+      -472,
+      64,
+      200
+     ],
+     "candidates": [
+      "minecraft:soul_sand_valley"
+     ]
+    },
+    "expected": "minecraft:soul_sand_valley"
+   },
+   {
+    "label": "netherrack in chunk 18,-44",
+    "spec": {
+     "kind": "count",
+     "dim": "the_nether",
+     "from": [
+      288,
+      0,
+      -704
+     ],
+     "to": [
+      303,
+      127,
+      -689
+     ],
+     "block": "minecraft:netherrack"
+    },
+    "expected": 22387
+   },
+   {
+    "label": "lava in chunk 18,-44",
+    "spec": {
+     "kind": "count",
+     "dim": "the_nether",
+     "from": [
+      288,
+      0,
+      -704
+     ],
+     "to": [
+      303,
+      127,
+      -689
+     ],
+     "block": "minecraft:lava"
+    },
+    "expected": 2008
+   },
+   {
+    "label": "biome at chunk 18,-44",
+    "spec": {
+     "kind": "biome",
+     "dim": "the_nether",
+     "pos": [
+      296,
+      64,
+      -696
+     ],
+     "candidates": [
+      "minecraft:nether_wastes"
+     ]
+    },
+    "expected": "minecraft:nether_wastes"
+   },
+   {
+    "label": "nearest soul_sand_valley",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "biome",
+     "id": "minecraft:soul_sand_valley"
+    },
+    "expected": [
+     288,
+     64,
+     288
+    ]
+   },
+   {
+    "label": "nearest basalt_deltas",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "biome",
+     "id": "minecraft:basalt_deltas"
+    },
+    "expected": [
+     -64,
+     64,
+     256
+    ]
+   },
+   {
+    "label": "nearest warped_forest",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "biome",
+     "id": "minecraft:warped_forest"
+    },
+    "expected": [
+     480,
+     64,
+     224
+    ]
+   },
+   {
+    "label": "nearest crimson_forest",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "biome",
+     "id": "minecraft:crimson_forest"
+    },
+    "expected": [
+     0,
+     64,
+     0
+    ]
+   }
+  ],
+  "end-terrain": [
+   {
+    "label": "end stone in chunk 0,0",
+    "spec": {
+     "kind": "count",
+     "dim": "the_end",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      15,
+      127,
+      15
+     ],
+     "block": "minecraft:end_stone"
+    },
+    "expected": 13203
+   },
+   {
+    "label": "end stone in chunk 3,-2",
+    "spec": {
+     "kind": "count",
+     "dim": "the_end",
+     "from": [
+      48,
+      0,
+      -32
+     ],
+     "to": [
+      63,
+      127,
+      -17
+     ],
+     "block": "minecraft:end_stone"
+    },
+    "expected": 9270
+   },
+   {
+    "label": "end stone in chunk 70,0",
+    "spec": {
+     "kind": "count",
+     "dim": "the_end",
+     "from": [
+      1120,
+      0,
+      0
+     ],
+     "to": [
+      1135,
+      127,
+      15
+     ],
+     "block": "minecraft:end_stone"
+    },
+    "expected": 0
+   },
+   {
+    "label": "end stone in chunk 0,-80",
+    "spec": {
+     "kind": "count",
+     "dim": "the_end",
+     "from": [
+      0,
+      0,
+      -1280
+     ],
+     "to": [
+      15,
+      127,
+      -1265
+     ],
+     "block": "minecraft:end_stone"
+    },
+    "expected": 48
+   },
+   {
+    "label": "outer island height at 1100,0",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": 1100,
+     "z": 0,
+     "heightmap": "world_surface"
+    },
+    "expected": 0
+   },
+   {
+    "label": "outer island height at 0,1300",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": 0,
+     "z": 1300,
+     "heightmap": "world_surface"
+    },
+    "expected": 53
+   },
+   {
+    "label": "outer island height at -1500,-200",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": -1500,
+     "z": -200,
+     "heightmap": "world_surface"
+    },
+    "expected": 0
+   }
+  ],
+  "end-spikes": [
+   {
+    "label": "spike 0 height at 42,0",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": 42,
+     "z": 0,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 83
+   },
+   {
+    "label": "spike 1 height at 33,24",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": 33,
+     "z": 24,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 104
+   },
+   {
+    "label": "spike 2 height at 12,39",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": 12,
+     "z": 39,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 101
+   },
+   {
+    "label": "spike 3 height at -13,39",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": -13,
+     "z": 39,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 98
+   },
+   {
+    "label": "spike 4 height at -34,24",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": -34,
+     "z": 24,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 77
+   },
+   {
+    "label": "spike 5 height at -42,-1",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": -42,
+     "z": -1,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 92
+   },
+   {
+    "label": "spike 6 height at -34,-25",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": -34,
+     "z": -25,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 86
+   },
+   {
+    "label": "spike 7 height at -13,-40",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": -13,
+     "z": -40,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 86
+   },
+   {
+    "label": "spike 8 height at 12,-40",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": 12,
+     "z": -40,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 95
+   },
+   {
+    "label": "spike 9 height at 33,-25",
+    "spec": {
+     "kind": "height",
+     "dim": "the_end",
+     "x": 33,
+     "z": -25,
+     "heightmap": "motion_blocking"
+    },
+    "expected": 89
+   }
+  ],
+  "structure-village": [
+   {
+    "label": "nearest minecraft:village_plains from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:village_plains",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -304,
+     -320
+    ]
+   },
+   {
+    "label": "inside minecraft:village_plains at -304,83,-320",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:village_plains",
+     "pos": [
+      -304,
+      83,
+      -320
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-village-desert": [
+   {
+    "label": "nearest minecraft:village_desert from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:village_desert",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -544,
+     -1424
+    ]
+   },
+   {
+    "label": "inside minecraft:village_desert at -544,80,-1424",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:village_desert",
+     "pos": [
+      -544,
+      80,
+      -1424
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-village-savanna": [
+   {
+    "label": "nearest minecraft:village_savanna from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:village_savanna",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -880,
+     -352
+    ]
+   },
+   {
+    "label": "inside minecraft:village_savanna at -880,71,-352",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:village_savanna",
+     "pos": [
+      -880,
+      71,
+      -352
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-village-snowy": [
+   {
+    "label": "nearest minecraft:village_snowy from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:village_snowy",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     5232,
+     1792
+    ]
+   },
+   {
+    "label": "inside minecraft:village_snowy at 5232,80,1792",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:village_snowy",
+     "pos": [
+      5232,
+      80,
+      1792
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-village-taiga": [
+   {
+    "label": "nearest minecraft:village_taiga from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:village_taiga",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     1760,
+     1232
+    ]
+   },
+   {
+    "label": "inside minecraft:village_taiga at 1760,77,1232",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:village_taiga",
+     "pos": [
+      1760,
+      77,
+      1232
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-pillager-outpost": [
+   {
+    "label": "nearest minecraft:pillager_outpost from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:pillager_outpost",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -688,
+     816
+    ]
+   },
+   {
+    "label": "inside minecraft:pillager_outpost at -688,137,816",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:pillager_outpost",
+     "pos": [
+      -688,
+      137,
+      816
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-mineshaft": [
+   {
+    "label": "nearest minecraft:mineshaft from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:mineshaft",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -16,
+     64
+    ]
+   },
+   {
+    "label": "inside minecraft:mineshaft at -16,-46,64",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:mineshaft",
+     "pos": [
+      -16,
+      -46,
+      64
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-stronghold": [
+   {
+    "label": "nearest minecraft:stronghold from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:stronghold",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     1376,
+     848
+    ]
+   },
+   {
+    "label": "inside minecraft:stronghold at 1376,-13,848",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:stronghold",
+     "pos": [
+      1376,
+      -13,
+      848
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-monument": [
+   {
+    "label": "nearest minecraft:monument from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:monument",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     544,
+     176
+    ]
+   },
+   {
+    "label": "inside minecraft:monument at 544,59,176",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:monument",
+     "pos": [
+      544,
+      59,
+      176
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-mansion": [
+   {
+    "label": "nearest minecraft:mansion from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:mansion",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -1008,
+     -3152
+    ]
+   },
+   {
+    "label": "inside minecraft:mansion at -1008,86,-3152",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:mansion",
+     "pos": [
+      -1008,
+      86,
+      -3152
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-desert-pyramid": [
+   {
+    "label": "nearest minecraft:desert_pyramid from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:desert_pyramid",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -1536,
+     -1232
+    ]
+   },
+   {
+    "label": "inside minecraft:desert_pyramid at -1536,77,-1232",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:desert_pyramid",
+     "pos": [
+      -1536,
+      77,
+      -1232
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-jungle-pyramid": [
+   {
+    "label": "nearest minecraft:jungle_pyramid from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:jungle_pyramid",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -976,
+     -1920
+    ]
+   },
+   {
+    "label": "inside minecraft:jungle_pyramid at -976,89,-1920",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:jungle_pyramid",
+     "pos": [
+      -976,
+      89,
+      -1920
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-igloo": [
+   {
+    "label": "nearest minecraft:igloo from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:igloo",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -272,
+     4896
+    ]
+   },
+   {
+    "label": "minecraft:furnace of the minecraft:igloo at -267,65,4903",
+    "spec": {
+     "kind": "blockAt",
+     "dim": "overworld",
+     "pos": [
+      -267,
+      65,
+      4903
+     ],
+     "candidates": [
+      "minecraft:furnace"
+     ]
+    },
+    "expected": "minecraft:furnace"
+   }
+  ],
+  "structure-swamp-hut": [
+   {
+    "label": "nearest minecraft:swamp_hut from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:swamp_hut",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -784,
+     3424
+    ]
+   },
+   {
+    "label": "inside minecraft:swamp_hut at -784,68,3424",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:swamp_hut",
+     "pos": [
+      -784,
+      68,
+      3424
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-shipwreck": [
+   {
+    "label": "nearest minecraft:shipwreck from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:shipwreck",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     304,
+     160
+    ]
+   },
+   {
+    "label": "inside minecraft:shipwreck at 304,53,176",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:shipwreck",
+     "pos": [
+      304,
+      53,
+      176
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-shipwreck-beached": [
+   {
+    "label": "nearest minecraft:shipwreck_beached from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:shipwreck_beached",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -944,
+     -528
+    ]
+   },
+   {
+    "label": "inside minecraft:shipwreck_beached at -944,65,-528",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:shipwreck_beached",
+     "pos": [
+      -944,
+      65,
+      -528
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ocean-ruin-cold": [
+   {
+    "label": "nearest minecraft:ocean_ruin_cold from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ocean_ruin_cold",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     448,
+     -160
+    ]
+   },
+   {
+    "label": "inside minecraft:ocean_ruin_cold at 448,53,-160",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ocean_ruin_cold",
+     "pos": [
+      448,
+      53,
+      -160
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ocean-ruin-warm": [
+   {
+    "label": "nearest minecraft:ocean_ruin_warm from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ocean_ruin_warm",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     80,
+     -320
+    ]
+   },
+   {
+    "label": "inside minecraft:ocean_ruin_warm at 80,62,-320",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ocean_ruin_warm",
+     "pos": [
+      80,
+      62,
+      -320
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ruined-portal": [
+   {
+    "label": "nearest minecraft:ruined_portal from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ruined_portal",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -496,
+     -528
+    ]
+   },
+   {
+    "label": "inside minecraft:ruined_portal at -488,77,-528",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ruined_portal",
+     "pos": [
+      -488,
+      77,
+      -528
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ruined-portal-desert": [
+   {
+    "label": "nearest minecraft:ruined_portal_desert from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ruined_portal_desert",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -1728,
+     -896
+    ]
+   },
+   {
+    "label": "inside minecraft:ruined_portal_desert at -1720,71,-904",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ruined_portal_desert",
+     "pos": [
+      -1720,
+      71,
+      -904
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ruined-portal-jungle": [
+   {
+    "label": "nearest minecraft:ruined_portal_jungle from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ruined_portal_jungle",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -1744,
+     1296
+    ]
+   },
+   {
+    "label": "inside minecraft:ruined_portal_jungle at -1736,80,1296",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ruined_portal_jungle",
+     "pos": [
+      -1736,
+      80,
+      1296
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ruined-portal-mountain": [
+   {
+    "label": "nearest minecraft:ruined_portal_mountain from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ruined_portal_mountain",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -416,
+     368
+    ]
+   },
+   {
+    "label": "inside minecraft:ruined_portal_mountain at -416,125,384",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ruined_portal_mountain",
+     "pos": [
+      -416,
+      125,
+      384
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ruined-portal-ocean": [
+   {
+    "label": "nearest minecraft:ruined_portal_ocean from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ruined_portal_ocean",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     240,
+     240
+    ]
+   },
+   {
+    "label": "inside minecraft:ruined_portal_ocean at 240,62,240",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ruined_portal_ocean",
+     "pos": [
+      240,
+      62,
+      240
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ruined-portal-swamp": [
+   {
+    "label": "nearest minecraft:ruined_portal_swamp from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ruined_portal_swamp",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -1552,
+     2560
+    ]
+   },
+   {
+    "label": "inside minecraft:ruined_portal_swamp at -1544,68,2560",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ruined_portal_swamp",
+     "pos": [
+      -1544,
+      68,
+      2560
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-buried-treasure": [
+   {
+    "label": "nearest minecraft:buried_treasure from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:buried_treasure",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     185,
+     169
+    ]
+   },
+   {
+    "label": "inside minecraft:buried_treasure at 185,61,169",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:buried_treasure",
+     "pos": [
+      185,
+      61,
+      169
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-trail-ruins": [
+   {
+    "label": "nearest minecraft:trail_ruins from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:trail_ruins",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     112,
+     320
+    ]
+   },
+   {
+    "label": "inside minecraft:trail_ruins at 112,65,320",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:trail_ruins",
+     "pos": [
+      112,
+      65,
+      320
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ancient-city": [
+   {
+    "label": "nearest minecraft:ancient_city from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:ancient_city",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -528,
+     1664
+    ]
+   },
+   {
+    "label": "inside minecraft:ancient_city at -528,-22,1664",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:ancient_city",
+     "pos": [
+      -528,
+      -22,
+      1664
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-trial-chambers": [
+   {
+    "label": "nearest minecraft:trial_chambers from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:trial_chambers",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     192,
+     176
+    ]
+   },
+   {
+    "label": "inside minecraft:trial_chambers at 192,-4,176",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:trial_chambers",
+     "pos": [
+      192,
+      -4,
+      176
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-abandoned-camp": [
+   {
+    "label": "nearest minecraft:abandoned_camp_forest from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:abandoned_camp_forest",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -848,
+     288
+    ]
+   },
+   {
+    "label": "inside minecraft:abandoned_camp_forest at -848,119,288",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:abandoned_camp_forest",
+     "pos": [
+      -848,
+      119,
+      288
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-abandoned-camp-taiga": [
+   {
+    "label": "nearest minecraft:abandoned_camp_taiga from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:abandoned_camp_taiga",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     3120,
+     1328
+    ]
+   },
+   {
+    "label": "inside minecraft:abandoned_camp_taiga at 3120,74,1328",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:abandoned_camp_taiga",
+     "pos": [
+      3120,
+      74,
+      1328
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-abandoned-camp-savanna": [
+   {
+    "label": "nearest minecraft:abandoned_camp_savanna from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "overworld",
+     "what": "structure",
+     "id": "minecraft:abandoned_camp_savanna",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -160,
+     -592
+    ]
+   },
+   {
+    "label": "inside minecraft:abandoned_camp_savanna at -160,68,-592",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "overworld",
+     "structure": "minecraft:abandoned_camp_savanna",
+     "pos": [
+      -160,
+      68,
+      -592
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-fortress": [
+   {
+    "label": "nearest minecraft:fortress from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "structure",
+     "id": "minecraft:fortress",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     272,
+     192
+    ]
+   },
+   {
+    "label": "inside minecraft:fortress at 272,59,208",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "the_nether",
+     "structure": "minecraft:fortress",
+     "pos": [
+      272,
+      59,
+      208
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-bastion": [
+   {
+    "label": "nearest minecraft:bastion_remnant from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "structure",
+     "id": "minecraft:bastion_remnant",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -112,
+     -224
+    ]
+   },
+   {
+    "label": "inside minecraft:bastion_remnant at -112,53,-224",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "the_nether",
+     "structure": "minecraft:bastion_remnant",
+     "pos": [
+      -112,
+      53,
+      -224
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-nether-fossil": [
+   {
+    "label": "nearest minecraft:nether_fossil from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "structure",
+     "id": "minecraft:nether_fossil",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     -96,
+     288
+    ]
+   },
+   {
+    "label": "inside minecraft:nether_fossil at -89,46,300",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "the_nether",
+     "structure": "minecraft:nether_fossil",
+     "pos": [
+      -89,
+      46,
+      300
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-ruined-portal-nether": [
+   {
+    "label": "nearest minecraft:ruined_portal_nether from 0,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_nether",
+     "what": "structure",
+     "id": "minecraft:ruined_portal_nether",
+     "from": [
+      0,
+      0
+     ]
+    },
+    "expected": [
+     240,
+     240
+    ]
+   },
+   {
+    "label": "inside minecraft:ruined_portal_nether at 240,38,240",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "the_nether",
+     "structure": "minecraft:ruined_portal_nether",
+     "pos": [
+      240,
+      38,
+      240
+     ]
+    },
+    "expected": true
+   }
+  ],
+  "structure-end-city": [
+   {
+    "label": "nearest minecraft:end_city from 1500,0",
+    "spec": {
+     "kind": "locate",
+     "dim": "the_end",
+     "what": "structure",
+     "id": "minecraft:end_city",
+     "from": [
+      1500,
+      0
+     ]
+    },
+    "expected": [
+     1952,
+     -624
+    ]
+   },
+   {
+    "label": "inside minecraft:end_city at 1952,97,-624",
+    "spec": {
+     "kind": "inStructure",
+     "dim": "the_end",
+     "structure": "minecraft:end_city",
+     "pos": [
+      1952,
+      97,
+      -624
+     ]
+    },
+    "expected": true
+   }
+  ]
+ }
+}

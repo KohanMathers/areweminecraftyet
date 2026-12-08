@@ -5,10 +5,14 @@ on:
     paths:
       - "servers.json"
       - "servers/**"
+      - "features.json"
+      - "tests/**"
   push:
     paths:
       - "servers.json"
       - "servers/**"
+      - "features.json"
+      - "tests/**"
 
 jobs:
   validate:
@@ -19,7 +23,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+
+      - name: Check features.json and template.yaml match the tests
+        run: node tests/catalogue.js
 
       - name: Validate servers.json
         run: node scripts/validate.js

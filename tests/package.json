@@ -1,0 +1,25 @@
+{
+  "name": "areweminecraftyet-parity-tests",
+  "private": true,
+  "description": "Automated vanilla-parity tests for Minecraft server reimplementations, driven by mineflayer",
+  "scripts": {
+    "setup": "node setup.js",
+    "test": "node run.js",
+    "vanilla": "node vanilla.js",
+    "selftest": "node lib/selftest.js"
+  },
+  "dependencies": {
+    "minecraft-data": "file:vendor/minecraft-data",
+    "minecraft-protocol": "file:vendor/minecraft-protocol",
+    "mineflayer": "file:vendor/mineflayer",
+    "prismarine-chunk": "file:vendor/prismarine-chunk",
+    "prismarine-physics": "file:vendor/prismarine-physics",
+    "vec3": "^0.1.10"
+  },
+  "overrides": {
+    "minecraft-data": "file:vendor/minecraft-data",
+    "minecraft-protocol": "file:vendor/minecraft-protocol",
+    "prismarine-chunk": "file:vendor/prismarine-chunk",
+    "prismarine-physics": "file:vendor/prismarine-physics"
+  }
+}

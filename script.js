@@ -9,14 +9,18 @@ const COMPLIANCE_LABELS = {
     forked: "Forked",
 };
 const CATEGORY_LABELS = {
-    server: "Server",
     networking: "Networking",
     world: "World",
+    blocks: "Blocks",
+    redstone: "Redstone",
     player: "Player",
     combat: "Combat",
-    entities: "Entities & AI",
+    entities: "Entities",
+    ai: "Mob AI",
+    commands: "Commands",
+    server: "Server",
 };
-const CATEGORY_ORDER = ["networking", "world", "player", "combat", "entities", "server"];
+const CATEGORY_ORDER = ["networking", "world", "blocks", "redstone", "player", "combat", "entities", "ai", "commands", "server"];
 const FEATURE_BUCKET_LABELS = { complete: "Complete", inDev: "In Development", incomplete: "Missing" };
 let activeLang = "all";
 let activeType = "all";
