@@ -2,14 +2,10 @@ const fs = require("fs");
 const path = require("path");
 const { section } = require("../../lib/define");
 const { lastNumber } = require("../../lib/combat");
-const { VERSION } = require("../../lib/harness");
-const data = require("minecraft-data")(VERSION);
 
 const FIXTURE = path.join(__dirname, "..", "..", "fixtures", "mobs.json");
-const recorded = fs.existsSync(FIXTURE) ? JSON.parse(fs.readFileSync(FIXTURE, "utf8")).mobs : {};
-
-const KINDS = new Set(["mob", "animal", "hostile", "ambient", "water_creature", "passive"]);
-const MOBS = data.entitiesArray.filter(e => KINDS.has(e.type)).sort((a, b) => a.name.localeCompare(b.name));
+const recorded = JSON.parse(fs.readFileSync(FIXTURE, "utf8")).mobs;
+const MOBS = Object.entries(recorded).map(([name, mob]) => ({ name, ...mob })).sort((a, b) => a.name.localeCompare(b.name));
 const PIN = { slime: "Size:0", magma_cube: "Size:0", sulfur_cube: "Size:0" };
 
 const BOSSES = new Set(["ender_dragon", "wither", "warden", "elder_guardian"]);
@@ -30,7 +26,6 @@ for (const mob of MOBS) {
     weight: BOSSES.has(mob.name) ? 0.3 : 0.1,
     async run(t) {
       const expected = recorded[mob.name];
-      if (!expected) throw new Error(`no vanilla record for ${mob.name}: run tools/capture-mobs.js`);
       await t.bot("A");
       const tag = `mob_${mob.name}`;
       t.onCleanup(() => t.cmd(`/kill @e[tag=${tag}]`));

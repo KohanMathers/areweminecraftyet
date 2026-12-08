@@ -76,7 +76,7 @@ async function sample(rcon, type, at) {
     }
     const hs = samples.map(s => s.health);
     const health = Math.min(...hs) === Math.max(...hs) ? hs[0] : { random: true, min: Math.min(...hs), max: Math.max(...hs) };
-    out.mobs[type] = { health, attributes };
+    out.mobs[type] = { displayName: data.entitiesByName[type].displayName, health, attributes };
     console.log(type, JSON.stringify(out.mobs[type]).slice(0, 160));
   }
   await rcon.command(`fill ${x - 6} ${y - 1} ${z - 6} ${x + 6} ${y + 12} ${z + 6} minecraft:air`);

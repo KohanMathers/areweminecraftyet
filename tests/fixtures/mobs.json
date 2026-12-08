@@ -2,6 +2,7 @@
  "version": "26.3",
  "mobs": {
   "allay": {
+   "displayName": "Allay",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -36,6 +37,7 @@
    }
   },
   "armadillo": {
+   "displayName": "Armadillo",
    "health": 12,
    "attributes": {
     "armor": 0,
@@ -69,6 +71,7 @@
    }
   },
   "axolotl": {
+   "displayName": "Axolotl",
    "health": 14,
    "attributes": {
     "armor": 0,
@@ -103,6 +106,7 @@
    }
   },
   "bat": {
+   "displayName": "Bat",
    "health": 6,
    "attributes": {
     "armor": 0,
@@ -135,6 +139,7 @@
    }
   },
   "bee": {
+   "displayName": "Bee",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -170,6 +175,7 @@
    }
   },
   "blaze": {
+   "displayName": "Blaze",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -203,6 +209,7 @@
    }
   },
   "bogged": {
+   "displayName": "Bogged",
    "health": 16,
    "attributes": {
     "armor": 0,
@@ -236,6 +243,7 @@
    }
   },
   "breeze": {
+   "displayName": "Breeze",
    "health": 30,
    "attributes": {
     "armor": 0,
@@ -269,6 +277,7 @@
    }
   },
   "camel": {
+   "displayName": "Camel",
    "health": 32,
    "attributes": {
     "armor": 0,
@@ -302,6 +311,7 @@
    }
   },
   "camel_husk": {
+   "displayName": "Camel Husk",
    "health": 32,
    "attributes": {
     "armor": 0,
@@ -335,6 +345,7 @@
    }
   },
   "cat": {
+   "displayName": "Cat",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -369,6 +380,7 @@
    }
   },
   "cave_spider": {
+   "displayName": "Cave Spider",
    "health": 12,
    "attributes": {
     "armor": 0,
@@ -402,6 +414,7 @@
    }
   },
   "chicken": {
+   "displayName": "Chicken",
    "health": 4,
    "attributes": {
     "armor": 0,
@@ -435,6 +448,7 @@
    }
   },
   "cod": {
+   "displayName": "Cod",
    "health": 3,
    "attributes": {
     "armor": 0,
@@ -467,6 +481,7 @@
    }
   },
   "copper_golem": {
+   "displayName": "Copper Golem",
    "health": 12,
    "attributes": {
     "armor": 0,
@@ -499,6 +514,7 @@
    }
   },
   "cow": {
+   "displayName": "Cow",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -532,6 +548,7 @@
    }
   },
   "creaking": {
+   "displayName": "Creaking",
    "health": 1,
    "attributes": {
     "armor": 0,
@@ -565,6 +582,7 @@
    }
   },
   "creeper": {
+   "displayName": "Creeper",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -598,6 +616,7 @@
    }
   },
   "dolphin": {
+   "displayName": "Dolphin",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -631,6 +650,7 @@
    }
   },
   "donkey": {
+   "displayName": "Donkey",
    "health": 53,
    "attributes": {
     "armor": 0,
@@ -664,6 +684,7 @@
    }
   },
   "drowned": {
+   "displayName": "Drowned",
    "health": 20,
    "attributes": {
     "armor": 2,
@@ -698,6 +719,7 @@
    }
   },
   "elder_guardian": {
+   "displayName": "Elder Guardian",
    "health": 80,
    "attributes": {
     "armor": 0,
@@ -731,6 +753,7 @@
    }
   },
   "ender_dragon": {
+   "displayName": "Ender Dragon",
    "health": 200,
    "attributes": {
     "armor": 0,
@@ -763,6 +786,7 @@
    }
   },
   "enderman": {
+   "displayName": "Enderman",
    "health": 40,
    "attributes": {
     "armor": 0,
@@ -796,6 +820,7 @@
    }
   },
   "endermite": {
+   "displayName": "Endermite",
    "health": 8,
    "attributes": {
     "armor": 0,
@@ -829,6 +854,7 @@
    }
   },
   "evoker": {
+   "displayName": "Evoker",
    "health": 24,
    "attributes": {
     "armor": 0,
@@ -862,6 +888,7 @@
    }
   },
   "fox": {
+   "displayName": "Fox",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -896,6 +923,7 @@
    }
   },
   "frog": {
+   "displayName": "Frog",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -930,6 +958,7 @@
    }
   },
   "ghast": {
+   "displayName": "Ghast",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -963,6 +992,7 @@
    }
   },
   "giant": {
+   "displayName": "Giant",
    "health": 100,
    "attributes": {
     "armor": 0,
@@ -996,6 +1026,7 @@
    }
   },
   "glow_squid": {
+   "displayName": "Glow Squid",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -1028,6 +1059,7 @@
    }
   },
   "goat": {
+   "displayName": "Goat",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -1062,6 +1094,7 @@
    }
   },
   "guardian": {
+   "displayName": "Guardian",
    "health": 30,
    "attributes": {
     "armor": 0,
@@ -1095,6 +1128,7 @@
    }
   },
   "happy_ghast": {
+   "displayName": "Happy Ghast",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -1129,6 +1163,7 @@
    }
   },
   "hoglin": {
+   "displayName": "Hoglin",
    "health": 40,
    "attributes": {
     "armor": 0,
@@ -1162,6 +1197,7 @@
    }
   },
   "horse": {
+   "displayName": "Horse",
    "health": 53,
    "attributes": {
     "armor": 0,
@@ -1195,6 +1231,7 @@
    }
   },
   "husk": {
+   "displayName": "Husk",
    "health": 20,
    "attributes": {
     "armor": 2,
@@ -1229,6 +1266,7 @@
    }
   },
   "illusioner": {
+   "displayName": "Illusioner",
    "health": 32,
    "attributes": {
     "armor": 0,
@@ -1262,6 +1300,7 @@
    }
   },
   "iron_golem": {
+   "displayName": "Iron Golem",
    "health": 100,
    "attributes": {
     "armor": 0,
@@ -1295,6 +1334,7 @@
    }
   },
   "llama": {
+   "displayName": "Llama",
    "health": 53,
    "attributes": {
     "armor": 0,
@@ -1328,6 +1368,7 @@
    }
   },
   "magma_cube": {
+   "displayName": "Magma Cube",
    "health": 1,
    "attributes": {
     "armor": 3,
@@ -1361,6 +1402,7 @@
    }
   },
   "mooshroom": {
+   "displayName": "Mooshroom",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -1394,6 +1436,7 @@
    }
   },
   "mule": {
+   "displayName": "Mule",
    "health": 53,
    "attributes": {
     "armor": 0,
@@ -1427,6 +1470,7 @@
    }
   },
   "nautilus": {
+   "displayName": "Nautilus",
    "health": 15,
    "attributes": {
     "armor": 0,
@@ -1461,6 +1505,7 @@
    }
   },
   "ocelot": {
+   "displayName": "Ocelot",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -1495,6 +1540,7 @@
    }
   },
   "panda": {
+   "displayName": "Panda",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -1529,6 +1575,7 @@
    }
   },
   "parched": {
+   "displayName": "Parched",
    "health": 16,
    "attributes": {
     "armor": 0,
@@ -1562,6 +1609,7 @@
    }
   },
   "parrot": {
+   "displayName": "Parrot",
    "health": 6,
    "attributes": {
     "armor": 0,
@@ -1597,6 +1645,7 @@
    }
   },
   "phantom": {
+   "displayName": "Phantom",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -1630,6 +1679,7 @@
    }
   },
   "pig": {
+   "displayName": "Pig",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -1663,6 +1713,7 @@
    }
   },
   "piglin": {
+   "displayName": "Piglin",
    "health": 16,
    "attributes": {
     "armor": 0,
@@ -1696,6 +1747,7 @@
    }
   },
   "piglin_brute": {
+   "displayName": "Piglin Brute",
    "health": 50,
    "attributes": {
     "armor": 0,
@@ -1729,6 +1781,7 @@
    }
   },
   "pillager": {
+   "displayName": "Pillager",
    "health": 24,
    "attributes": {
     "armor": 0,
@@ -1762,6 +1815,7 @@
    }
   },
   "polar_bear": {
+   "displayName": "Polar Bear",
    "health": 30,
    "attributes": {
     "armor": 0,
@@ -1796,6 +1850,7 @@
    }
   },
   "pufferfish": {
+   "displayName": "Pufferfish",
    "health": 3,
    "attributes": {
     "armor": 0,
@@ -1828,6 +1883,7 @@
    }
   },
   "rabbit": {
+   "displayName": "Rabbit",
    "health": 3,
    "attributes": {
     "armor": 0,
@@ -1862,6 +1918,7 @@
    }
   },
   "ravager": {
+   "displayName": "Ravager",
    "health": 100,
    "attributes": {
     "armor": 0,
@@ -1895,6 +1952,7 @@
    }
   },
   "salmon": {
+   "displayName": "Salmon",
    "health": 3,
    "attributes": {
     "armor": 0,
@@ -1927,6 +1985,7 @@
    }
   },
   "sheep": {
+   "displayName": "Sheep",
    "health": 8,
    "attributes": {
     "armor": 0,
@@ -1960,6 +2019,7 @@
    }
   },
   "shulker": {
+   "displayName": "Shulker",
    "health": 30,
    "attributes": {
     "armor": 0,
@@ -1992,6 +2052,7 @@
    }
   },
   "silverfish": {
+   "displayName": "Silverfish",
    "health": 8,
    "attributes": {
     "armor": 0,
@@ -2025,6 +2086,7 @@
    }
   },
   "skeleton": {
+   "displayName": "Skeleton",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -2058,6 +2120,7 @@
    }
   },
   "skeleton_horse": {
+   "displayName": "Skeleton Horse",
    "health": 15,
    "attributes": {
     "armor": 0,
@@ -2091,6 +2154,7 @@
    }
   },
   "slime": {
+   "displayName": "Slime",
    "health": 1,
    "attributes": {
     "armor": 0,
@@ -2124,6 +2188,7 @@
    }
   },
   "sniffer": {
+   "displayName": "Sniffer",
    "health": 14,
    "attributes": {
     "armor": 0,
@@ -2157,6 +2222,7 @@
    }
   },
   "snow_golem": {
+   "displayName": "Snow Golem",
    "health": 4,
    "attributes": {
     "armor": 0,
@@ -2189,6 +2255,7 @@
    }
   },
   "spider": {
+   "displayName": "Spider",
    "health": 16,
    "attributes": {
     "armor": 0,
@@ -2222,6 +2289,7 @@
    }
   },
   "squid": {
+   "displayName": "Squid",
    "health": 10,
    "attributes": {
     "armor": 0,
@@ -2254,6 +2322,7 @@
    }
   },
   "stray": {
+   "displayName": "Stray",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -2287,6 +2356,7 @@
    }
   },
   "strider": {
+   "displayName": "Strider",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -2320,6 +2390,7 @@
    }
   },
   "sulfur_cube": {
+   "displayName": "Sulfur Cube",
    "health": 4,
    "attributes": {
     "armor": 0,
@@ -2353,6 +2424,7 @@
    }
   },
   "tadpole": {
+   "displayName": "Tadpole",
    "health": 6,
    "attributes": {
     "armor": 0,
@@ -2386,6 +2458,7 @@
    }
   },
   "trader_llama": {
+   "displayName": "Trader Llama",
    "health": 53,
    "attributes": {
     "armor": 0,
@@ -2419,6 +2492,7 @@
    }
   },
   "tropical_fish": {
+   "displayName": "Tropical Fish",
    "health": 3,
    "attributes": {
     "armor": 0,
@@ -2451,6 +2525,7 @@
    }
   },
   "turtle": {
+   "displayName": "Turtle",
    "health": 30,
    "attributes": {
     "armor": 0,
@@ -2484,6 +2559,7 @@
    }
   },
   "vex": {
+   "displayName": "Vex",
    "health": 14,
    "attributes": {
     "armor": 0,
@@ -2517,6 +2593,7 @@
    }
   },
   "villager": {
+   "displayName": "Villager",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -2549,6 +2626,7 @@
    }
   },
   "vindicator": {
+   "displayName": "Vindicator",
    "health": 24,
    "attributes": {
     "armor": 0,
@@ -2582,6 +2660,7 @@
    }
   },
   "wandering_trader": {
+   "displayName": "Wandering Trader",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -2614,6 +2693,7 @@
    }
   },
   "warden": {
+   "displayName": "Warden",
    "health": 500,
    "attributes": {
     "armor": 0,
@@ -2647,6 +2727,7 @@
    }
   },
   "witch": {
+   "displayName": "Witch",
    "health": 26,
    "attributes": {
     "armor": 0,
@@ -2680,6 +2761,7 @@
    }
   },
   "wither": {
+   "displayName": "Wither",
    "health": 300,
    "attributes": {
     "armor": 4,
@@ -2714,6 +2796,7 @@
    }
   },
   "wither_skeleton": {
+   "displayName": "Wither Skeleton",
    "health": 20,
    "attributes": {
     "armor": 0,
@@ -2747,6 +2830,7 @@
    }
   },
   "wolf": {
+   "displayName": "Wolf",
    "health": 8,
    "attributes": {
     "armor": 0,
@@ -2781,6 +2865,7 @@
    }
   },
   "zoglin": {
+   "displayName": "Zoglin",
    "health": 40,
    "attributes": {
     "armor": 0,
@@ -2814,6 +2899,7 @@
    }
   },
   "zombie": {
+   "displayName": "Zombie",
    "health": 20,
    "attributes": {
     "armor": 2,
@@ -2848,6 +2934,7 @@
    }
   },
   "zombie_horse": {
+   "displayName": "Zombie Horse",
    "health": 25,
    "attributes": {
     "armor": 0,
@@ -2881,6 +2968,7 @@
    }
   },
   "zombie_nautilus": {
+   "displayName": "Zombie Nautilus",
    "health": 15,
    "attributes": {
     "armor": 0,
@@ -2915,6 +3003,7 @@
    }
   },
   "zombie_villager": {
+   "displayName": "Zombie Villager",
    "health": 20,
    "attributes": {
     "armor": 2,
@@ -2949,6 +3038,7 @@
    }
   },
   "zombified_piglin": {
+   "displayName": "Zombified Piglin",
    "health": 20,
    "attributes": {
     "armor": 2,
